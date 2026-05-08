@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- TBT-URL-MANAGER -->
+<script>
+(function(){
+  // Set this page's clean hash URL on load.
+  // Uses '/' as base so browser shows: domain/#fragment (no filename visible).
+  // Navigation works normally via href — each destination page sets its OWN hash.
+  // Refresh works because browser requests GET / → Apache serves index.html.
+  try{window.history.replaceState({},'','/#core-devops');}catch(e){}
+})();
+</script>
+<!-- /TBT-URL-MANAGER -->
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Core DevOps for Beginners | Thick Brain Technology</title>
+<meta name="description" content="Complete DevOps training from scratch — CI/CD, Jenkins, Docker, Kubernetes, Terraform, and Ansible. Beginner-friendly, hands-on, placement-supported. Thick Brain Technology, Bengaluru."/>
+<meta name="keywords" content="Core DevOps for Beginners, Thick Brain Technology, cloud training Bengaluru, DevOps course India, certification prep"/>
+<meta name="robots" content="index, follow"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align:middle; }
+  .filled { font-variation-settings: 'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+  .module-item .module-content { display:none; }
+  .module-item.open .module-content { display:block; }
+  .module-item.open .chevron { transform:rotate(180deg); }
+  .chevron { transition:transform 0.3s ease; }
+  .sticky-sidebar { position:sticky; top:88px; }
+  .card-lift { transition: all 0.25s cubic-bezier(0.4,0,0.2,1); }
+  .card-lift:hover { transform:translateY(-4px); box-shadow:0 16px 32px rgba(0,35,111,0.12); }
+</style>
+<script>
+  tailwind.config = {
+    theme: { extend: { colors: {
+      "primary":"#00236f","primary-container":"#1e3a8a","on-primary":"#ffffff",
+      "secondary":"#006a61","surface":"#f8f9ff","surface-container-low":"#eff4ff",
+      "surface-container":"#e5eeff","surface-container-high":"#dce9ff",
+      "surface-container-lowest":"#ffffff","on-surface":"#0b1c30",
+      "on-surface-variant":"#444651","outline-variant":"#c5c5d3","background":"#f8f9ff"
+    },
+    fontFamily: { "sans":["Sora","sans-serif"], "mono":["JetBrains Mono","monospace"] },
+    spacing: { "container-max":"1280px","margin-x":"32px","stack-sm":"12px","stack-md":"24px","stack-lg":"48px","gutter":"24px" }
+    }}
+  }
+</script>
+</head>
+<body class="bg-[#f8f9ff] text-[#0b1c30] antialiased">
+
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-gray-200/60 shadow-sm">
+  <div class="flex justify-between items-center h-20 px-8 max-w-[1280px] mx-auto">
+    <a href="index.html" class="text-xl font-bold text-[#00236f] tracking-tight">Thick Brain Technology</a>
+    <nav class="hidden md:flex gap-8 items-center text-sm font-medium">
+      <a href="index.html" class="text-gray-500 hover:text-[#00236f] transition-colors">Home</a>
+      <a href="course-catalog.html" class="text-[#00236f] border-b-2 border-[#00236f] pb-1">Catalog</a>
+      <a href="about.html" class="text-gray-500 hover:text-[#00236f] transition-colors">About</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button onclick="openModal('demoModal')" class="hidden md:flex items-center gap-1.5 border border-[#006a61] text-[#006a61] text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#006a61]/8 transition-all">
+        <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>Free Demo
+      </button>
+      <button onclick="openModal('advisorModal')" class="hidden md:flex items-center gap-1.5 border border-[#00236f] text-[#00236f] text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#00236f]/8 transition-all">
+        <span class="material-symbols-outlined text-base">support_agent</span>Talk to Advisor
+      </button>
+      <a href="student-portal.html" class="text-sm font-medium text-gray-500 hover:text-[#00236f] transition-colors">Student Portal</a>
+      <a href="portal.html" class="bg-[#00236f] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#1e3a8a] transition-all shadow-md">Enroll Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- Breadcrumb + Info Banner -->
+<div class="pt-20 bg-white border-b border-gray-200">
+  <div class="max-w-[1280px] mx-auto px-8 py-3 flex items-center gap-2 text-sm text-gray-500">
+    <a href="index.html" class="hover:text-[#00236f] transition-colors">Home</a>
+    <span class="material-symbols-outlined text-base">chevron_right</span>
+    <a href="course-catalog.html" class="hover:text-[#00236f] transition-colors">Catalog</a>
+    <span class="material-symbols-outlined text-base">chevron_right</span>
+    <span class="font-semibold" style="color:#006a61;">Core DevOps for Beginners</span>
+  </div>
+</div>
+
+<!-- Demo Banner -->
+<div style="background:linear-gradient(135deg,#f0f4ff,#e8f8f5);border-bottom:1px solid #c5c5d3;">
+  <div class="max-w-[1280px] mx-auto px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 text-sm text-gray-600">
+      <span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">info</span>
+      <span>Interested in this course? <strong style="color:#00236f;">Book a free demo class</strong> or <strong style="color:#006a61;">talk to an advisor</strong> before enrolling.</span>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="openModal('demoModal')" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#FF9900,#e67e22);color:#1a0a00;font-weight:700;font-size:13px;padding:9px 20px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(255,153,0,0.35);transition:all 0.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+        <span class="material-symbols-outlined" style="font-size:16px;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24;">play_circle</span>Book Free Demo
+      </button>
+      <button onclick="openModal('advisorModal')" style="display:inline-flex;align-items:center;gap:8px;background:white;color:#00236f;font-weight:600;font-size:13px;padding:9px 20px;border-radius:10px;border:2px solid #00236f;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#f0f4ff'" onmouseout="this.style.background='white'">
+        <span class="material-symbols-outlined" style="font-size:16px;">support_agent</span>Talk to Advisor
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section style="background:linear-gradient(135deg, #003d35 0%, #006a61 50%, #00236f 100%);position:relative;overflow:hidden;padding:64px 0;">
+  <div style="position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");"></div>
+  <div class="max-w-[1280px] mx-auto px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+      <!-- Left -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="flex flex-wrap gap-2">
+          <span style="background:rgba(0,106,97,0.25);border:1px solid rgba(0,106,97,0.5);color:#006a61;font-size:13px;font-weight:700;padding:5px 14px;border-radius:50px;">⭐ DevOps Engineer Track</span>
+          <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;font-weight:500;padding:5px 14px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);">Beginner Friendly</span>
+        </div>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;color:white;line-height:1.1;">Core DevOps for Beginners</h1>
+        <p style="color:rgba(255,255,255,0.72);font-size:17px;line-height:1.65;max-width:600px;">DevOps is not a tool — it's a culture, a pipeline, and an engineering discipline. This course takes you from the very basics of Git and Linux to building fully automated CI/CD pipelines, containerising applications with Docker, orchestrating with Kubernetes, and provisioning infrastructure with Terraform.</p>
+        <div class="flex flex-wrap gap-6" style="font-size:13px;color:rgba(255,255,255,0.65);">
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="color:#006a61;font-size:18px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">schedule</span>60 Hours</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="color:#006a61;font-size:18px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>30+ Hands-on Labs</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="color:#006a61;font-size:18px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">workspace_premium</span>Certificate</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined" style="color:#006a61;font-size:18px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">language</span>English</span>
+        </div>
+        <!-- Rating -->
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="display:flex;gap:2px;"><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star_half</span></div>
+          <span style="color:white;font-weight:700;">4.9</span>
+          <span style="color:rgba(255,255,255,0.5);font-size:13px;">(1,540 reviews) · 11,200+ students enrolled</span>
+        </div>
+        <div style="color:rgba(255,255,255,0.55);font-size:13px;display:flex;align-items:center;gap:8px;">
+          <span class="material-symbols-outlined" style="font-size:16px;">person</span>
+          Created by <strong style="color:rgba(255,255,255,0.85);">Vikram S. Rao</strong> · Lead DevOps Engineer · Ex-Infosys, Ex-Wipro
+        </div>
+      </div>
+
+      <!-- Right: Badge Card -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div style="background:linear-gradient(145deg,#0d1b3e,#0a2a28);border:2px solid rgba(0,106,97,0.35);border-radius:20px;padding:28px;max-width:380px;width:100%;box-shadow:0 24px 60px -10px rgba(0,0,0,0.5),0 0 40px rgba(0,106,97,0.15);">
+          <div style="text-align:center;margin-bottom:20px;">
+            <div style="width:72px;height:72px;background:rgba(0,106,97,0.2);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:2px solid rgba(0,106,97,0.4);">
+              <span class="material-symbols-outlined" style="color:#006a61;font-size:36px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">workspace_premium</span>
+            </div>
+            <div style="color:rgba(255,255,255,0.4);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Certification Track</div>
+            <div style="color:white;font-size:16px;font-weight:700;">DevOps Engineer</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+            <div style="text-align:center;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 8px;border:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:22px;font-weight:800;color:#006a61;">60h</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:3px;">Content</div>
+            </div>
+            <div style="text-align:center;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 8px;border:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:22px;font-weight:800;color:#006a61;">30+</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:3px;">Labs</div>
+            </div>
+            <div style="text-align:center;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 8px;border:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:22px;font-weight:800;color:#006a61;">3</div>
+              <div style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:3px;">Mocks</div>
+            </div>
+          </div>
+          <div style="margin-bottom:8px;">
+            <div style="color:rgba(255,255,255,0.35);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Tools You'll Master</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Git / GitHub</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Jenkins</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Docker</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Kubernetes</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Terraform</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Ansible</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">SonarQube</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Nexus</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">ArgoCD</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Prometheus</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">Grafana</span><span class="bg-white/10 text-white/70 text-xs px-2 py-1 rounded-md border border-white/10">+more</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHAT YOU'LL LEARN ═══ -->
+<section class="bg-white border-b border-gray-100 py-10">
+  <div class="max-w-[1280px] mx-auto px-8">
+    <h2 class="text-xl font-bold text-gray-900 mb-6">What you'll learn</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Understand the DevOps lifecycle: Plan → Code → Build → Test → Deploy → Monitor</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Master Git workflows, branching strategies, and pull request processes</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Build production-grade Jenkins CI/CD pipelines from scratch</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Containerise applications with Docker and manage images with registries</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Deploy and manage containerised workloads on Kubernetes</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Write Infrastructure as Code with Terraform across AWS and Azure</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Automate configuration management at scale with Ansible playbooks</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-sm mt-0.5 flex-shrink-0" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span class="text-sm text-gray-600">Implement monitoring and alerting with Prometheus and Grafana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MAIN + SIDEBAR ═══ -->
+<section class="py-12 bg-[#f8f9ff]">
+  <div class="max-w-[1280px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+    <!-- Main Content -->
+    <div class="lg:col-span-8 space-y-10">
+
+      <!-- Highlights -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:-translate-y-1 transition-all hover:shadow-md">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:#006a6118;">
+            <span class="material-symbols-outlined text-3xl" style="color:#006a61;">settings_suggest</span>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">30+ CI/CD Labs</h3>
+          <p class="text-sm text-gray-500">Real pipeline projects — from Git push to production deploy.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:-translate-y-1 transition-all hover:shadow-md">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:#006a6118;">
+            <span class="material-symbols-outlined text-3xl" style="color:#006a61;">rocket_launch</span>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">Career-Ready Track</h3>
+          <p class="text-sm text-gray-500">Resume prep, mock interviews, and 1,000+ hiring partners.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:-translate-y-1 transition-all hover:shadow-md">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:#006a6118;">
+            <span class="material-symbols-outlined text-3xl" style="color:#006a61;">all_inclusive</span>
+          </div>
+          <h3 class="font-bold text-gray-900 mb-2">Lifetime Access</h3>
+          <p class="text-sm text-gray-500">New tools and modules added every quarter.</p>
+        </div>
+      </div>
+
+      <!-- Curriculum -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-gray-900">Course Curriculum</h2>
+          <span class="text-sm text-gray-400">8 Modules · 60 Hours</span>
+        </div>
+        <div class="space-y-3" id="curriculum">
+          <div class="module-item open bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">01</span>
+                <div>
+                  <span class="font-semibold text-gray-900">Linux & Git Foundations</span>
+                  <div class="text-xs text-gray-400 mt-0.5">4 lessons · 2h 30min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Linux Command Line for DevOps Engineers</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">50:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Git Internals: Commits, Branches & Merge Strategies</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">45:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">GitHub Workflows: PRs, Code Review & Actions Intro</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Collaborative Git Workflow with Feature Branches</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">20:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">02</span>
+                <div>
+                  <span class="font-semibold text-gray-900">CI/CD with Jenkins</span>
+                  <div class="text-xs text-gray-400 mt-0.5">5 lessons · 3h 30min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Jenkins Architecture, Plugins & Master-Agent Setup</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">45:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Declarative Pipelines: Stages, Steps & Parameters</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">50:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Integrating SonarQube, Nexus, and Slack Notifications</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">45:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Multibranch Pipelines and Shared Libraries</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Build a Full Java App CI/CD Pipeline</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">03</span>
+                <div>
+                  <span class="font-semibold text-gray-900">Docker & Containerisation</span>
+                  <div class="text-xs text-gray-400 mt-0.5">5 lessons · 3h 00min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Docker Architecture: Images, Containers & Registries</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">45:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Writing Production Dockerfiles and Multi-Stage Builds</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Docker Compose for Multi-Container Applications</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Container Security and Image Scanning</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">25:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Containerise a Node.js Microservice</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">04</span>
+                <div>
+                  <span class="font-semibold text-gray-900">Kubernetes Fundamentals</span>
+                  <div class="text-xs text-gray-400 mt-0.5">5 lessons · 3h 30min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">K8s Architecture: Nodes, Pods, Services & Ingress</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">50:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Deployments, ReplicaSets, ConfigMaps & Secrets</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">50:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Persistent Volumes, StatefulSets & Horizontal Scaling</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Kubernetes RBAC and Network Policies</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Deploy a 3-Tier App on Kubernetes</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">05</span>
+                <div>
+                  <span class="font-semibold text-gray-900">Terraform — Infrastructure as Code</span>
+                  <div class="text-xs text-gray-400 mt-0.5">4 lessons · 2h 30min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Terraform Core Concepts: Providers, Resources & State</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">45:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Variables, Modules, Workspaces & Remote State</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Terraform CI/CD: Plan-Apply Pipelines in Jenkins</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">30:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Provision a Full AWS VPC Stack with Terraform</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">06</span>
+                <div>
+                  <span class="font-semibold text-gray-900">Ansible — Configuration Management</span>
+                  <div class="text-xs text-gray-400 mt-0.5">4 lessons · 2h 20min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Ansible Architecture: Inventory, Playbooks & Roles</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Variables, Handlers, Templates & Vault</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Ansible Tower / AWX for Enterprise Automation</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">30:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Automate a 3-Tier App Deployment with Ansible</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">30:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">07</span>
+                <div>
+                  <span class="font-semibold text-gray-900">GitOps & ArgoCD</span>
+                  <div class="text-xs text-gray-400 mt-0.5">3 lessons · 1h 50min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">GitOps Principles and the ArgoCD Architecture</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">ArgoCD Applications, Sync Policies & Rollbacks</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: GitOps Pipeline — GitHub → ArgoCD → Kubernetes</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="module-item bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+            <button onclick="toggleModule(this)" class="w-full flex justify-between items-center p-5 text-left hover:bg-gray-50 transition-colors">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-sm font-bold rounded-xl w-10 h-10 flex items-center justify-center" style="background:#006a6118;color:#006a61;">08</span>
+                <div>
+                  <span class="font-semibold text-gray-900">Monitoring: Prometheus, Grafana & ELK</span>
+                  <div class="text-xs text-gray-400 mt-0.5">4 lessons · 2h 30min</div>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-gray-400 chevron">expand_more</span>
+            </button>
+            <div class="module-content px-5 pb-4">
+              <div class="border-l-2 pl-5 ml-5 space-y-0" style="border-color:#006a6133;">
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Prometheus Architecture, Metrics & AlertManager</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">45:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">Grafana Dashboards, Panels & Data Sources</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">40:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">article</span>
+                    <span class="text-sm text-gray-600">ELK Stack: Log Collection, Indexing & Kibana Dashboards</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">35:00</span>
+                </div>
+                <div class="flex items-center justify-between py-2.5 border-b border-gray-100 last:border-0">
+                  <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-sm" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                    <span class="text-sm text-gray-600">Lab: Build a Full Observability Stack for a K8s Cluster</span>
+                  </div>
+                  <span class="font-mono text-xs font-semibold text-white px-2 py-0.5 rounded" style="background:#006a6133;color:#006a61;">30:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructor -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Your Instructor</h2>
+        <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm flex flex-col md:flex-row gap-6 items-start">
+          <div class="w-28 h-28 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg text-white text-4xl font-bold bg-[#006a61]">VR</div>
+          <div class="flex-1">
+            <h3 class="text-xl font-bold text-gray-900">Vikram S. Rao</h3>
+            <p class="font-semibold text-sm mb-1" style="color:#006a61;">Lead DevOps Engineer · Ex-Infosys, Ex-Wipro</p>
+            <div class="flex flex-wrap gap-4 text-sm text-gray-400 mb-4">
+              <span>⭐ 4.9 Rating</span>
+              <span>👥 11,200+ Students</span>
+            </div>
+            <p class="text-gray-500 leading-relaxed text-sm">Vikram has spent 14 years engineering CI/CD pipelines and cloud infrastructure for enterprises processing millions of transactions daily. He has taught over 11,000 students and is known for his ability to make complex automation concepts click through relatable analogies and zero-to-production lab projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Requirements -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-5">Requirements</h2>
+        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm space-y-3">
+          <div class="flex items-start gap-3"><span class="material-symbols-outlined mt-0.5 flex-shrink-0" style="color:#006a61;">arrow_right</span><span class="text-gray-500 text-sm">Basic understanding of IT concepts (networking, Linux, servers)</span></div>
+          <div class="flex items-start gap-3"><span class="material-symbols-outlined mt-0.5 flex-shrink-0" style="color:#006a61;">arrow_right</span><span class="text-gray-500 text-sm">No prior experience with Core required — we start from the foundations</span></div>
+          <div class="flex items-start gap-3"><span class="material-symbols-outlined mt-0.5 flex-shrink-0" style="color:#006a61;">arrow_right</span><span class="text-gray-500 text-sm">A computer with internet access (all labs run in a provided sandbox environment)</span></div>
+          <div class="flex items-start gap-3"><span class="material-symbols-outlined mt-0.5 flex-shrink-0" style="color:#006a61;">arrow_right</span><span class="text-gray-500 text-sm">Motivation to build real, production-grade skills — not just pass a certification</span></div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-gray-900">Student Reviews</h2>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-2xl" style="color:#006a61;">4.9</span>
+            <div class="flex gap-0.5">
+              <span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:20px;">star</span><span class="material-symbols-outlined" style="color:#FF9900;font-size:20px;">star_half</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 relative">
+            <div class="text-5xl font-serif text-gray-100 absolute top-4 right-4 leading-none">"</div>
+            <div class="flex gap-0.5 mb-4"><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span></div>
+            <p class="text-gray-600 italic mb-5 text-sm leading-relaxed">"As a fresher with zero DevOps knowledge, this course gave me everything. Got placed at a product company within 45 days of completing it."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-xs flex-shrink-0 bg-[#006a61]">RK</div>
+              <div class="font-bold text-gray-900 text-sm">Rohan K.</div>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 relative">
+            <div class="text-5xl font-serif text-gray-100 absolute top-4 right-4 leading-none">"</div>
+            <div class="flex gap-0.5 mb-4"><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span></div>
+            <p class="text-gray-600 italic mb-5 text-sm leading-relaxed">"Vikram explains Jenkins pipelines like nobody else. Every lab is practical — you're building real pipelines, not toy projects."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-xs flex-shrink-0 bg-[#00236f]">SB</div>
+              <div class="font-bold text-gray-900 text-sm">Sneha B.</div>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 relative">
+            <div class="text-5xl font-serif text-gray-100 absolute top-4 right-4 leading-none">"</div>
+            <div class="flex gap-0.5 mb-4"><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span><span class="material-symbols-outlined text-xs filled" style="color:#FF9900">star</span></div>
+            <p class="text-gray-600 italic mb-5 text-sm leading-relaxed">"Best DevOps course in Bengaluru, period. The Terraform and ArgoCD modules alone are worth the entire fee."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full text-white flex items-center justify-center font-bold text-xs flex-shrink-0 bg-[#7c3aed]">MT</div>
+              <div class="font-bold text-gray-900 text-sm">Mohammed T.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end main -->
+
+    <!-- Sticky Sidebar -->
+    <div class="lg:col-span-4">
+      <div class="sticky-sidebar">
+        <div class="bg-white rounded-2xl border-2 shadow-2xl overflow-hidden" style="border-color:rgba(0,106,97,0.3);">
+          <!-- Price -->
+          <div class="p-6 text-white" style="background:linear-gradient(135deg,#00236f,#1e3a8a);">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="text-white/50 text-sm line-through">₹39,999</span>
+              <span class="text-black text-xs font-bold px-2 py-0.5 rounded" style="background:#FF9900;">59% OFF</span>
+            </div>
+            <div class="text-4xl font-extrabold">₹16,499</div>
+            <div class="text-white/55 text-xs mt-1">Limited time · EMI available</div>
+            <div class="mt-3 flex gap-2">
+              <div class="bg-white/10 rounded-lg px-3 py-1.5 text-center"><div class="text-lg font-bold" id="c-hours">47</div><div class="text-xs text-white/55">hrs</div></div>
+              <div class="bg-white/10 rounded-lg px-3 py-1.5 text-center"><div class="text-lg font-bold" id="c-mins">23</div><div class="text-xs text-white/55">min</div></div>
+              <div class="bg-white/10 rounded-lg px-3 py-1.5 text-center"><div class="text-lg font-bold" id="c-secs">59</div><div class="text-xs text-white/55">sec</div></div>
+            </div>
+          </div>
+          <div class="p-6 space-y-4">
+            <a href="portal.html?course=devops" class="block w-full py-4 text-center font-bold text-lg text-white rounded-xl transition-all shadow-md hover:shadow-lg hover:opacity-90" style="background:#00236f;">Enroll Now</a>
+            <button onclick="openModal('demoModal')" class="w-full py-3 rounded-xl font-semibold text-sm transition-all border" style="background:transparent;border-color:rgba(0,106,97,0.5);color:#006a61;">Book Free Demo Class</button>
+            <div class="border-t border-gray-100 pt-4 space-y-2.5">
+              <p class="font-bold text-gray-900 text-sm">This course includes:</p>
+              <div class="space-y-2 text-sm text-gray-500">
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>60 hours on-demand content</div>
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>30+ hands-on sandboxed labs</div>
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>3 full mock exams</div>
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Downloadable resources & notes</div>
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Certificate of completion</div>
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Lifetime access + free updates</div>
+                <div class="flex items-center gap-3"><span class="material-symbols-outlined text-base" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Placement support access</div>
+              </div>
+            </div>
+            <div class="bg-[#f0f4ff] rounded-xl p-4 flex items-start gap-3 border border-gray-100">
+              <span class="material-symbols-outlined flex-shrink-0 mt-0.5" style="color:#006a61;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">verified_user</span>
+              <div><div class="font-semibold text-gray-900 text-sm">30-Day Money-Back Guarantee</div><div class="text-xs text-gray-400 mt-0.5">Not satisfied? Full refund, no questions asked.</div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Also Enroll -->
+        <div class="mt-6 bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+          <h3 class="font-bold text-gray-900 text-sm mb-4">Students also enroll</h3>
+          <div class="space-y-3">
+            <a href="course-catalog.html" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-indigo-600 text-lg">hub</span>
+              </div>
+              <div>
+                <div class="text-sm font-medium text-gray-900 group-hover:text-[#00236f] transition-colors">Advanced Kubernetes with EKS</div>
+                <div class="text-xs text-gray-400">Kubernetes · ₹20,499</div>
+              </div>
+            </a>
+            <a href="terraform-infrastructure-as-code.html" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-purple-600 text-lg">terminal</span>
+              </div>
+              <div>
+                <div class="text-sm font-medium text-gray-900 group-hover:text-[#00236f] transition-colors">Terraform Infrastructure as Code</div>
+                <div class="text-xs text-gray-400">IaC · ₹18,799</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="bg-[#0b1c30] text-white/60 mt-16">
+  <div class="max-w-[1280px] mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="md:col-span-2">
+      <div class="text-white text-lg font-bold mb-3">Thick Brain Technology</div>
+      <p class="text-sm leading-relaxed">Empowering technical mastery through production-grade cloud and DevOps training. Bengaluru, India.</p>
+    </div>
+    <div>
+      <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Navigation</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li><a href="course-catalog.html" class="hover:text-white transition-colors">Course Catalog</a></li>
+        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+        <li><a href="student-portal.html" class="hover:text-white transition-colors">Student Portal</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Legal</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+        <li><a href="#" class="hover:text-white transition-colors">Contact Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 max-w-[1280px] mx-auto px-8 py-4 text-center text-xs">
+    © 2024 Thick Brain Technology Institute. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  function toggleModule(btn) {
+    btn.closest('.module-item').classList.toggle('open');
+  }
+  // Countdown timer
+  var _secs = 47*3600 + 23*60 + 59;
+  setInterval(function(){
+    _secs = Math.max(0, _secs-1);
+    var h = Math.floor(_secs/3600), m = Math.floor((_secs%3600)/60), s = _secs%60;
+    var hEl=document.getElementById('c-hours'), mEl=document.getElementById('c-mins'), sEl=document.getElementById('c-secs');
+    if(hEl) hEl.textContent = String(h).padStart(2,'0');
+    if(mEl) mEl.textContent = String(m).padStart(2,'0');
+    if(sEl) sEl.textContent = String(s).padStart(2,'0');
+  }, 1000);
+</script>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SHARED MODALS — injected into every page
+     Free Demo + Talk to Advisor popups
+═══════════════════════════════════════════════════════ -->
+
+<!-- Backdrop -->
+<div id="modalBackdrop" onclick="closeAllModals()"
+  style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);"></div>
+
+<!-- MODAL 1: Free Demo -->
+<div id="demoModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+    <style>@keyframes modal-in{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}</style>
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#00236f,#006a61);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Book Your Free Demo Class</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Live 60-min session · No commitment · 100% free</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:10px;">
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Live trainer</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Q&amp;A included</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Instant confirmation</span>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="demoName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="demoPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="demoEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+        <div id="derr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course Interested In <span style="color:red">*</span></label>
+        <select id="demoCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="">-- Select a course --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes with EKS</option>
+          <option>Advanced Kubernetes with AKS</option>
+          <option>Advanced Kubernetes with GKE</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+        </select>
+        <div id="derr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select a course</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Preferred Demo Slot</label>
+        <select id="demoBatch" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Weekday Morning (9am – 11am)</option>
+          <option>Weekday Evening (7pm – 9pm)</option>
+          <option>Saturday (10am – 12pm)</option>
+          <option>Sunday (10am – 12pm)</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Anything specific to learn? <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="demoNote" rows="2" placeholder="e.g. I want to understand how Kubernetes works in real deployments..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+      </div>
+
+      <!-- ★ HIGHLIGHTED SUBMIT BUTTON ★ -->
+      <button id="demoBtnSubmit" onclick="submitDemoForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FF9900,#e67e22);color:#1a0a00;font-family:Sora,sans-serif;font-weight:800;font-size:15px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,153,0,0.45);transition:all 0.2s ease;position:relative;overflow:hidden;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 10px 32px rgba(255,153,0,0.58)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 6px 24px rgba(255,153,0,0.45)\'">
+        <span style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.22) 50%,transparent 65%);animation:shimmer-btn 2.2s ease-in-out infinite;pointer-events:none;"></span>
+        <style>@keyframes shimmer-btn{0%,100%{transform:translateX(-200%)}60%{transform:translateX(200%)}}</style>
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 600,\'GRAD\' 0,\'opsz\' 24;flex-shrink:0;">play_circle</span>
+        Book My Free Demo Class
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">Our team confirms your slot within 2 hours via WhatsApp.</p>
+    </div>
+
+    <!-- Success state -->
+    <div class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <span class="material-symbols-outlined" style="color:#065f46;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">check_circle</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Demo Booked! &#127881;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">Your free demo class request has been received. Our team will confirm your slot within <strong>2 hours</strong> via WhatsApp or call.</p>
+      <button onclick="closeAllModals()" style="background:#00236f;color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Talk to Advisor -->
+<div id="advisorModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#006a61,#00236f);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Talk to a Career Advisor</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Free 30-min consultation · No sales pressure · Expert guidance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" id="advisorFormBody" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="advName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="advPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="advEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+        <div id="aerr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course / Area of Interest <span style="color:red">*</span></label>
+        <select id="advCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option value="">-- Select your interest --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes (EKS / AKS / GKE)</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+          <option>Not sure — need guidance</option>
+        </select>
+        <div id="aerr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select an option</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Current Experience Level</label>
+        <select id="advExp" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Fresher / Student</option>
+          <option>1–2 years in IT</option>
+          <option>3–5 years in IT</option>
+          <option>5+ years, switching to cloud</option>
+          <option>Already in cloud, want to upskill</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Describe your goal <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="advDesc" rows="3" placeholder="e.g. I am a 2-year Java developer wanting to move into DevOps..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"></textarea>
+      </div>
+      <button id="advBtnSubmit" onclick="submitAdvisorForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,106,97,0.35);transition:all 0.2s ease;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 8px 28px rgba(0,106,97,0.45)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 4px 18px rgba(0,106,97,0.35)\'">
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        Request My Free Consultation
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">An advisor will reach out within 4 business hours.</p>
+    </div>
+
+    <!-- Success state -->
+    <div id="advisorSuccess" class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:linear-gradient(135deg,#006a61,#00236f);">
+        <span class="material-symbols-outlined" style="color:white;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Request Received! &#128077;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">A career advisor will contact you within <strong>4 business hours</strong>. They will walk you through the best course path for your goals.</p>
+      <button onclick="closeAllModals()" style="background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   EMAILJS CONFIG — replace these 3 values to activate emails
+   1. Sign up free: https://www.emailjs.com
+   2. Add Email Service (Gmail / Outlook)
+   3. Create template: template_demo_req
+      Variables: {{form_type}} {{student_name}} {{student_phone}}
+                 {{student_email}} {{course_name}} {{batch_slot}}
+                 {{notes}} {{submitted_at}}
+───────────────────────────────────────────────────────────── */
+var _EJSPK  = "YOUR_PUBLIC_KEY";
+var _EJSSVC = "YOUR_SERVICE_ID";
+var _EJSTPL = "template_demo_req";
+var _MGMT   = "management@thickbraintechnology.com";
+try { emailjs.init({ publicKey: _EJSPK }); } catch(e) {}
+
+/* ── OPEN / CLOSE ── */
+function openModal(id) {
+  var bd = document.getElementById("modalBackdrop");
+  var md = document.getElementById(id);
+  if (!bd || !md) return;
+  bd.style.display  = "block";
+  md.style.display  = "flex";
+  document.body.style.overflow = "hidden";
+  // Always reset to form view
+  var fb = md.querySelector(".modal-form-body");
+  var sc = md.querySelector(".modal-success");
+  if (fb) fb.style.display = "flex";
+  if (sc) sc.style.display = "none";
+  // Special case for advisor form body by ID
+  var afb = document.getElementById("advisorFormBody");
+  var asc = document.getElementById("advisorSuccess");
+  if (id === "advisorModal") {
+    if (afb) afb.style.display = "flex";
+    if (asc) asc.style.display = "none";
+  }
+}
+function closeAllModals() {
+  var bd = document.getElementById("modalBackdrop");
+  if (bd) bd.style.display = "none";
+  ["demoModal","advisorModal"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeAllModals(); });
+
+/* ── SPINNER ── */
+function _setBtnLoading(btn, on) {
+  if (!btn) return;
+  if (on) {
+    btn.dataset.orig = btn.innerHTML;
+    btn.disabled = true; btn.style.opacity = "0.72";
+    btn.innerHTML = "<span style=\'display:inline-flex;gap:8px;align-items:center;\'><svg width=\'18\' height=\'18\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><circle cx=\'12\' cy=\'12\' r=\'10\' opacity=\'0.25\'/><path d=\'M12 2a10 10 0 0 1 10 10\' stroke-linecap=\'round\'><animateTransform attributeName=\'transform\' type=\'rotate\' from=\'0 12 12\' to=\'360 12 12\' dur=\'0.7s\' repeatCount=\'indefinite\'/></path></svg>Sending\u2026</span>";
+  } else {
+    btn.disabled = false; btn.style.opacity = "";
+    if (btn.dataset.orig) btn.innerHTML = btn.dataset.orig;
+  }
+}
+
+/* ── TOAST ── */
+function _toast(msg, type) {
+  var bg = type==="error"?"#dc2626":type==="warn"?"#d97706":"#006a61";
+  var t  = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:24px;right:24px;z-index:99999;background:"+bg+";color:white;padding:13px 18px;border-radius:12px;font-family:Sora,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.2);transform:translateY(16px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);max-width:340px;";
+  var icon = type==="error"?"&#9888;":type==="warn"?"&#9888;":"&#10003;";
+  t.innerHTML = icon + " " + msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){ t.style.transform="translateY(0)"; t.style.opacity="1"; });
+  setTimeout(function(){ t.style.opacity="0"; setTimeout(function(){ t.remove(); }, 350); }, 4800);
+}
+
+/* ── FIELD VALIDATOR ── */
+function _chk(id, errId, testFn) {
+  var v = (document.getElementById(id)||{}).value || "";
+  var e = document.getElementById(errId);
+  var i = document.getElementById(id);
+  if (!testFn(v)) {
+    if(e) e.style.display="block";
+    if(i){ i.style.borderColor="#ef4444"; i.style.background="#fef2f2"; }
+    return false;
+  }
+  if(e) e.style.display="none";
+  if(i){ i.style.borderColor=""; i.style.background=""; }
+  return true;
+}
+
+/* ── FREE DEMO SUBMIT ── */
+function submitDemoForm() {
+  var ok = true;
+  ok = _chk("demoName",   "derr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("demoPhone",  "derr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("demoEmail",  "derr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("demoCourse", "derr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("demoBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Free Demo Class Request",
+    student_name:  (document.getElementById("demoName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("demoPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("demoEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("demoCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("demoBatch")||{value:""}).value,
+    notes:         ((document.getElementById("demoNote")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneDemo(){
+    _setBtnLoading(btn, false);
+    var fb=document.querySelector("#demoModal .modal-form-body");
+    var sc=document.querySelector("#demoModal .modal-success");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneDemo(); _toast("Demo request sent! We will confirm your slot shortly.", "success"); })
+      .catch(function(){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); });
+  } catch(e){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); }
+}
+
+/* ── ADVISOR SUBMIT ── */
+function submitAdvisorForm() {
+  var ok = true;
+  ok = _chk("advName",   "aerr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("advPhone",  "aerr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("advEmail",  "aerr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("advCourse", "aerr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("advBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Talk to Advisor Request",
+    student_name:  (document.getElementById("advName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("advPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("advEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("advCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("advExp")||{value:""}).value||"—",
+    notes:         ((document.getElementById("advDesc")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneAdv(){
+    _setBtnLoading(btn, false);
+    var fb=document.getElementById("advisorFormBody");
+    var sc=document.getElementById("advisorSuccess");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneAdv(); _toast("Advisor request sent! We will contact you within 4 hours.", "success"); })
+      .catch(function(){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); });
+  } catch(e){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); }
+}
+</script>
+</body>
+</html>

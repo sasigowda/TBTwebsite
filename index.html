@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+<!-- TBT-URL-MANAGER -->
+<script>
+(function(){
+  // Set this page's clean hash URL on load.
+  // Uses '/' as base so browser shows: domain/#fragment (no filename visible).
+  // Navigation works normally via href — each destination page sets its OWN hash.
+  // Refresh works because browser requests GET / → Apache serves index.html.
+  try{window.history.replaceState({},'','/#home');}catch(e){}
+})();
+</script>
+<!-- /TBT-URL-MANAGER -->
+
+
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- SEO Meta Tags -->
+  <title>Thick Brain Technology | Cloud, DevOps & AWS Training Institute in Bengaluru</title>
+  <meta name="description" content="Thick Brain Technology is Bengaluru's premier cloud computing and DevOps training institute. Master AWS, Azure, Kubernetes, Terraform, and CI/CD pipelines with 10K+ trained professionals and 1,000+ hiring partners. Enroll now."/>
+  <meta name="keywords" content="cloud computing training Bengaluru, AWS certification course India, DevOps training institute, Kubernetes course, Terraform training, Azure certification, CI/CD pipeline training, cloud engineer course Bangalore, Thick Brain Technology"/>
+  <meta name="author" content="Thick Brain Technology Institute"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://thickbraintechnology.com/"/>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Thick Brain Technology | Cloud & DevOps Training Institute"/>
+  <meta property="og:description" content="Join 10,000+ engineers trained at Thick Brain Technology. Expert-led AWS, Azure, Kubernetes & DevOps courses with real datacenter lab environments."/>
+  <meta property="og:url" content="https://thickbraintechnology.com/"/>
+  <meta property="og:site_name" content="Thick Brain Technology"/>
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Thick Brain Technology Institute",
+    "description": "Premier cloud computing and DevOps training institute in Bengaluru offering AWS, Azure, Kubernetes, and Terraform certification courses.",
+    "url": "https://thickbraintechnology.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "telephone": "+91-XXXXXXXXXX",
+    "sameAs": ["https://linkedin.com/company/thick-brain-technology"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Cloud & DevOps Courses",
+      "itemListElement": [
+        {"@type": "Course", "name": "AWS Solution Architect Associate", "provider": {"@type": "Organization", "name": "Thick Brain Technology"}},
+        {"@type": "Course", "name": "Azure Administration Associate", "provider": {"@type": "Organization", "name": "Thick Brain Technology"}},
+        {"@type": "Course", "name": "Core DevOps for Beginners", "provider": {"@type": "Organization", "name": "Thick Brain Technology"}}
+      ]
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --navy: #00236f;
+      --navy-dark: #1e3a8a;
+      --teal: #006a61;
+      --orange: #FF9900;
+      --surface: #f8f9ff;
+      --surface-low: #eff4ff;
+      --on-surface: #0b1c30;
+      --on-variant: #444651;
+    }
+    * { font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; box-sizing: border-box; }
+    code, .mono { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align: middle; }
+    .filled { font-variation-settings: 'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+
+    /* ── HERO ── */
+    .hero-section {
+      background: linear-gradient(135deg, #050e1f 0%, #00236f 35%, #003d35 70%, #050e1f 100%);
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      position: absolute;
+      inset: 0;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+    }
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Typing animation */
+    .typewriter {
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #FF9900;
+      animation: typing 3.5s steps(30, end) forwards, blink 0.75s step-end infinite;
+      width: 0;
+    }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { from,to { border-color: transparent } 50% { border-color: #FF9900 } }
+
+    /* ── DATACENTER RACK ── */
+    .rack-unit { transition: all 0.3s ease; }
+    .rack-unit:hover { filter: brightness(1.3); }
+    .led-pulse { animation: led-blink 1.5s ease-in-out infinite; }
+    .led-pulse-2 { animation: led-blink 2.1s ease-in-out infinite 0.5s; }
+    .led-pulse-3 { animation: led-blink 0.9s ease-in-out infinite 0.2s; }
+    @keyframes led-blink {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    .data-flow {
+      stroke-dasharray: 8 4;
+      animation: dash-move 1.2s linear infinite;
+    }
+    @keyframes dash-move { to { stroke-dashoffset: -24; } }
+    .rack-glow { animation: rack-pulse 3s ease-in-out infinite; }
+    @keyframes rack-pulse {
+      0%,100% { box-shadow: 0 0 30px rgba(0,35,111,0.4), 0 0 60px rgba(0,106,97,0.2); }
+      50% { box-shadow: 0 0 50px rgba(0,35,111,0.7), 0 0 100px rgba(0,106,97,0.4); }
+    }
+
+    /* Floating cards */
+    .float-up { animation: floatUp 6s ease-in-out infinite; }
+    .float-up-2 { animation: floatUp 8s ease-in-out infinite 2s; }
+    .float-up-3 { animation: floatUp 7s ease-in-out infinite 4s; }
+    @keyframes floatUp {
+      0%,100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(0.5deg); }
+    }
+
+    /* ── STATS COUNTER ── */
+    .stat-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid rgba(0,35,111,0.08);
+      box-shadow: 0 4px 20px rgba(0,35,111,0.07);
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent, #00236f);
+    }
+    .stat-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,35,111,0.15); }
+
+    /* ── TOOL ECOSYSTEM ── */
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: white;
+      border: 1px solid rgba(0,35,111,0.12);
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b1c30;
+      transition: all 0.2s ease;
+      cursor: default;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tool-chip:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy);
+      background: #f0f4ff;
+      box-shadow: 0 8px 20px rgba(0,35,111,0.12);
+    }
+    .tool-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    /* ── COURSE CARDS ── */
+    .course-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid rgba(0,35,111,0.08);
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      box-shadow: 0 2px 12px rgba(0,35,111,0.06);
+    }
+    .course-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0,35,111,0.18); border-color: rgba(0,35,111,0.3); }
+    .course-card:hover .card-cta { background: #00236f; color: white; }
+
+    /* ── PROCESS FLOW ── */
+    .process-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .step-circle {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800;
+      position: relative; z-index: 2;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .process-step:hover .step-circle { transform: scale(1.15); }
+    .step-connector {
+      position: absolute;
+      top: 28px; left: 50%;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, #00236f, #006a61);
+      z-index: 1;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid rgba(0,35,111,0.08);
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,35,111,0.06);
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,35,111,0.12); }
+
+    /* ── WHY BEST ── */
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid rgba(0,35,111,0.08);
+      display: flex; gap: 20px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(0,35,111,0.05);
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,35,111,0.12); border-color: rgba(0,35,111,0.25); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    .feature-card:hover .feature-icon { transform: scale(1.1) rotate(-5deg); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: linear-gradient(135deg, #00236f 0%, #1e3a8a 50%, #006a61 100%);
+      position: relative; overflow: hidden;
+    }
+    .cta-dots {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 30px 30px;
+      position: absolute; inset: 0;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: all 0.7s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAV ── */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: #00236f;
+      transform: scaleX(0); transition: transform 0.2s ease; transform-origin: center;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .nav-link.active::after { transform: scaleX(1); }
+
+    /* Animated number counter */
+    .counter { font-variant-numeric: tabular-nums; }
+
+    /* Ticker tape for companies */
+    .ticker-wrap { overflow: hidden; }
+    .ticker { display: flex; gap: 40px; animation: ticker-scroll 25s linear infinite; width: max-content; }
+    .ticker:hover { animation-play-state: paused; }
+    @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Pulse rings */
+    .pulse-ring {
+      position: absolute; border-radius: 50%;
+      animation: pulse-expand 2.5s ease-out infinite;
+    }
+    @keyframes pulse-expand {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#00236f', 'primary-dark': '#1e3a8a',
+            secondary: '#006a61', surface: '#f8f9ff',
+            'surface-low': '#eff4ff', 'surface-high': '#dce9ff',
+            'on-surface': '#0b1c30', 'on-variant': '#444651',
+          },
+          fontFamily: { sans: ['Sora','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+          spacing: { 'max-w': '1280px', 'px': '32px' }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-surface text-on-surface antialiased">
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════ -->
+<header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-gray-200/60 shadow-sm">
+  <div class="flex justify-between items-center h-20 max-w-[1280px] mx-auto px-8">
+    <a href="index.html" class="flex items-center gap-3 group" aria-label="Thick Brain Technology Home">
+      <!-- Logo mark -->
+      <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="white" fill-opacity="0.6"/>
+          <circle cx="10" cy="10" r="3" fill="white"/>
+        </svg>
+      </div>
+      <span class="text-lg font-bold text-primary tracking-tight">Thick Brain Technology</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8" role="navigation" aria-label="Main navigation">
+      <a href="index.html" class="nav-link active text-sm font-semibold text-primary">Home</a>
+      <a href="course-catalog.html" class="nav-link text-sm font-semibold text-on-variant hover:text-primary transition-colors">Course Catalog</a>
+      <a href="about.html" class="nav-link text-sm font-semibold text-on-variant hover:text-primary transition-colors">About</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <button onclick="openModal('demoModal')" class="hidden md:flex items-center gap-1.5 border border-[#006a61] text-[#006a61] text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#006a61]/8 transition-all">
+        <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>
+        Free Demo
+      </button>
+      <button onclick="openModal('advisorModal')" class="hidden md:flex items-center gap-1.5 border border-[#00236f] text-[#00236f] text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#00236f]/8 transition-all">
+        <span class="material-symbols-outlined text-base">support_agent</span>
+        Talk to Advisor
+      </button>
+      <a href="student-portal.html" class="hidden md:block text-sm font-semibold text-on-variant hover:text-primary transition-colors">Student Portal</a>
+      <a href="portal.html" class="bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-primary-dark transition-all shadow-md hover:shadow-lg active:scale-95">Enroll Now</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+═══════════════════════════════════════════════ -->
+<section class="hero-section flex items-center pt-20" aria-label="Hero">
+  <div class="hero-grid"></div>
+
+  <!-- Ambient glows -->
+  <div class="hero-glow w-96 h-96 bg-blue-600/20 top-20 left-[-100px]" style="position:absolute;"></div>
+  <div class="hero-glow w-80 h-80 bg-teal-600/15 bottom-10 left-1/3" style="position:absolute;"></div>
+  <div class="hero-glow w-72 h-72 bg-orange-500/10 top-32 right-64" style="position:absolute;"></div>
+
+  <div class="max-w-[1280px] mx-auto px-8 py-20 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+
+    <!-- ── Left: Copy ── -->
+    <div class="space-y-8">
+      <!-- Live badge -->
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 text-sm text-white/90 backdrop-blur-sm">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="pulse-ring w-2.5 h-2.5 bg-green-400 inline-flex"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+        </span>
+        Enrollments Open · Batch Starting Soon
+      </div>
+
+      <!-- Headline -->
+      <div>
+        <h1 class="text-4xl md:text-5xl xl:text-6xl font-extrabold text-white leading-[1.08] tracking-tight">
+          Launch Your Career in<br/>
+          <span style="background: linear-gradient(90deg, #6ee7f7, #89f5e7, #FF9900); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+            Cloud & DevOps
+          </span>
+        </h1>
+        <p class="mt-5 text-lg text-white/65 leading-relaxed max-w-xl">
+          India's most hands-on cloud training institute. Build real skills on <strong class="text-white/90">live datacenter environments</strong> — not just slides. 10,000+ engineers placed in top tech firms.
+        </p>
+      </div>
+
+      <!-- Animated tech stack -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="text-white/40 text-sm font-medium uppercase tracking-widest">Skills you'll master:</span>
+        <div class="flex flex-wrap gap-2">
+          <span class="bg-[#FF9900]/20 border border-[#FF9900]/40 text-[#FF9900] text-xs font-bold px-3 py-1 rounded-full">AWS</span>
+          <span class="bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-bold px-3 py-1 rounded-full">Azure</span>
+          <span class="bg-green-500/20 border border-green-400/40 text-green-300 text-xs font-bold px-3 py-1 rounded-full">Kubernetes</span>
+          <span class="bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs font-bold px-3 py-1 rounded-full">Terraform</span>
+          <span class="bg-red-500/20 border border-red-400/40 text-red-300 text-xs font-bold px-3 py-1 rounded-full">Jenkins</span>
+          <span class="bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-bold px-3 py-1 rounded-full">Docker</span>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-wrap gap-4">
+        <a href="portal.html" class="flex items-center gap-2 bg-[#FF9900] text-black font-bold px-8 py-4 rounded-xl hover:bg-[#FFB84D] transition-all shadow-xl shadow-orange-500/30 active:scale-95"><span class="material-symbols-outlined text-xl">rocket_launch</span>
+          Start Learning Now
+        </a>
+        <a onclick="openModal('demoModal');return false;" href="#" class="flex items-center gap-2 border border-white/25 text-white font-semibold px-8 py-4 rounded-xl hover:bg-white/10 transition-all backdrop-blur-sm">
+          <span class="material-symbols-outlined text-xl">play_circle</span>
+          Free Demo Class
+        </a>
+      </div>
+
+      <!-- Trust indicators -->
+      <div class="flex flex-wrap gap-6 pt-2">
+        <div class="flex items-center gap-2 text-white/60 text-sm">
+          <span class="material-symbols-outlined text-green-400 text-base">verified</span>
+          Industry-certified trainers
+        </div>
+        <div class="flex items-center gap-2 text-white/60 text-sm">
+          <span class="material-symbols-outlined text-green-400 text-base">verified</span>
+          Sandboxed lab environments
+        </div>
+        <div class="flex items-center gap-2 text-white/60 text-sm">
+          <span class="material-symbols-outlined text-green-400 text-base">verified</span>
+          Placement support
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Right: Datacenter Rack Graphic ── -->
+    <div class="flex justify-center lg:justify-end relative">
+      <!-- Outer glow wrapper -->
+      <div class="rack-glow rounded-3xl relative" style="background:linear-gradient(145deg,#0d1b3e,#0a2a28); border:1px solid rgba(0,200,180,0.2); padding:24px; max-width:420px; width:100%;">
+
+        <!-- Header bar -->
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+          </div>
+          <span class="mono text-xs text-green-400/70">RACK-01 · LIVE ENVIRONMENT</span>
+        </div>
+
+        <!-- The SVG Datacenter Rack -->
+        <svg viewBox="0 0 380 480" xmlns="http://www.w3.org/2000/svg" class="w-full" role="img" aria-label="Datacenter server rack infrastructure">
+          <defs>
+            <!-- Rack frame gradient -->
+            <linearGradient id="rackFrame" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1a2a4a"/>
+              <stop offset="50%" stop-color="#243558"/>
+              <stop offset="100%" stop-color="#1a2a4a"/>
+            </linearGradient>
+            <!-- Server unit gradient -->
+            <linearGradient id="serverUnit" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1e3a5c"/>
+              <stop offset="100%" stop-color="#162d47"/>
+            </linearGradient>
+            <!-- Active server -->
+            <linearGradient id="activeServer" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0d3b5c"/>
+              <stop offset="100%" stop-color="#0a2e47"/>
+            </linearGradient>
+            <!-- Top server -->
+            <linearGradient id="topServer" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#1a3a2a"/>
+              <stop offset="100%" stop-color="#122c20"/>
+            </linearGradient>
+            <!-- Cable colors -->
+            <linearGradient id="cableBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="cableGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#22c55e"/>
+              <stop offset="100%" stop-color="#15803d"/>
+            </linearGradient>
+            <linearGradient id="cableYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#eab308"/>
+              <stop offset="100%" stop-color="#a16207"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="strongGlow">
+              <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <!-- === RACK FRAME === -->
+          <!-- Left rail -->
+          <rect x="18" y="10" width="24" height="460" rx="3" fill="url(#rackFrame)" stroke="#2a3f5c" stroke-width="1"/>
+          <!-- Right rail -->
+          <rect x="338" y="10" width="24" height="460" rx="3" fill="url(#rackFrame)" stroke="#2a3f5c" stroke-width="1"/>
+          <!-- Top bar -->
+          <rect x="18" y="10" width="344" height="16" rx="4" fill="#1a2a4a" stroke="#2a3f5c" stroke-width="1"/>
+          <!-- Bottom bar -->
+          <rect x="18" y="454" width="344" height="16" rx="4" fill="#1a2a4a" stroke="#2a3f5c" stroke-width="1"/>
+
+          <!-- Rail screw holes -->
+          <g fill="#0f1e33">
+            <circle cx="26" cy="30" r="3"/><circle cx="26" cy="50" r="3"/><circle cx="26" cy="70" r="3"/>
+            <circle cx="26" cy="90" r="3"/><circle cx="26" cy="110" r="3"/><circle cx="26" cy="130" r="3"/>
+            <circle cx="26" cy="150" r="3"/><circle cx="26" cy="170" r="3"/><circle cx="26" cy="190" r="3"/>
+            <circle cx="26" cy="210" r="3"/><circle cx="26" cy="230" r="3"/><circle cx="26" cy="250" r="3"/>
+            <circle cx="26" cy="270" r="3"/><circle cx="26" cy="290" r="3"/><circle cx="26" cy="310" r="3"/>
+            <circle cx="26" cy="330" r="3"/><circle cx="26" cy="350" r="3"/><circle cx="26" cy="370" r="3"/>
+            <circle cx="26" cy="390" r="3"/><circle cx="26" cy="410" r="3"/><circle cx="26" cy="430" r="3"/>
+            <circle cx="354" cy="30" r="3"/><circle cx="354" cy="50" r="3"/><circle cx="354" cy="70" r="3"/>
+            <circle cx="354" cy="90" r="3"/><circle cx="354" cy="110" r="3"/><circle cx="354" cy="130" r="3"/>
+            <circle cx="354" cy="150" r="3"/><circle cx="354" cy="170" r="3"/><circle cx="354" cy="190" r="3"/>
+            <circle cx="354" cy="210" r="3"/><circle cx="354" cy="230" r="3"/><circle cx="354" cy="250" r="3"/>
+            <circle cx="354" cy="270" r="3"/><circle cx="354" cy="290" r="3"/><circle cx="354" cy="310" r="3"/>
+            <circle cx="354" cy="330" r="3"/><circle cx="354" cy="350" r="3"/><circle cx="354" cy="370" r="3"/>
+            <circle cx="354" cy="390" r="3"/><circle cx="354" cy="410" r="3"/><circle cx="354" cy="430" r="3"/>
+          </g>
+
+          <!-- === PATCH PANEL (top) === -->
+          <g class="rack-unit">
+            <rect x="44" y="28" width="292" height="26" rx="3" fill="#1a3050" stroke="#2a4570" stroke-width="1"/>
+            <text x="52" y="42" fill="#64748b" font-size="7" font-family="JetBrains Mono,monospace" font-weight="500">PATCH PANEL 24P</text>
+            <!-- Ports -->
+            <g fill="none" stroke="#1e4060">
+              <rect x="52" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="64" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="76" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="88" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="100" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="112" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="124" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+              <rect x="136" y="34" width="8" height="12" rx="1" stroke-width="1.5"/>
+            </g>
+            <!-- Active ports -->
+            <rect x="52" y="34" width="8" height="12" rx="1" fill="#3b82f6" opacity="0.6" stroke="none"/>
+            <rect x="76" y="34" width="8" height="12" rx="1" fill="#22c55e" opacity="0.6" stroke="none"/>
+            <rect x="100" y="34" width="8" height="12" rx="1" fill="#3b82f6" opacity="0.6" stroke="none"/>
+            <rect x="124" y="34" width="8" height="12" rx="1" fill="#f59e0b" opacity="0.6" stroke="none"/>
+          </g>
+
+          <!-- === CABLES hanging from patch panel === -->
+          <!-- Blue cables -->
+          <path d="M56 54 C56 80, 44 90, 44 110" stroke="#3b82f6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M80 54 C80 75, 60 88, 52 110" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M104 54 C104 70, 80 85, 70 110" stroke="#3b82f6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M128 54 C128 68, 100 82, 90 110" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M56 54 C60 90, 290 95, 300 110" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+
+          <!-- === 1U NETWORK SWITCH === -->
+          <g class="rack-unit">
+            <rect x="44" y="58" width="292" height="28" rx="3" fill="url(#topServer)" stroke="#1a4030" stroke-width="1"/>
+            <text x="52" y="72" fill="#4ade80" font-size="7" font-family="JetBrains Mono,monospace">NETWORK SWITCH · 48P · 10GbE</text>
+            <!-- Port LEDs row -->
+            <g>
+              <rect x="52" y="76" width="180" height="4" rx="1" fill="#0d2a1e"/>
+              <!-- Active LEDs -->
+              <rect x="54" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse"/>
+              <rect x="61" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse-2"/>
+              <rect x="68" y="77" width="5" height="2" rx="0.5" fill="#3b82f6" class="led-pulse"/>
+              <rect x="75" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse-3"/>
+              <rect x="82" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse-2"/>
+              <rect x="89" y="77" width="5" height="2" rx="0.5" fill="#3b82f6" class="led-pulse"/>
+              <rect x="96" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse-3"/>
+              <rect x="103" y="77" width="5" height="2" rx="0.5" fill="#f59e0b" class="led-pulse-2"/>
+              <rect x="110" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse"/>
+              <rect x="117" y="77" width="5" height="2" rx="0.5" fill="#22c55e" class="led-pulse-2"/>
+            </g>
+            <!-- Status LED cluster -->
+            <circle cx="310" cy="70" r="4" fill="#22c55e" filter="url(#glow)" class="led-pulse"/>
+            <circle cx="322" cy="70" r="4" fill="#22c55e" filter="url(#glow)" class="led-pulse-3"/>
+            <circle cx="334" cy="70" r="4" fill="#3b82f6" filter="url(#glow)" class="led-pulse-2"/>
+          </g>
+
+          <!-- === 1U BLANK / SPACER === -->
+          <rect x="44" y="90" width="292" height="12" rx="2" fill="#111e33" stroke="#1a2940" stroke-width="1" opacity="0.5"/>
+
+          <!-- === SERVER 1 - AWS ===  -->
+          <g class="rack-unit">
+            <rect x="44" y="106" width="292" height="54" rx="4" fill="url(#activeServer)" stroke="#1e4060" stroke-width="1.5"/>
+            <!-- Bezel accent -->
+            <rect x="44" y="106" width="6" height="54" rx="2" fill="#FF9900" opacity="0.7"/>
+            <!-- Drive bays -->
+            <g fill="#0d2035" stroke="#1a3050" stroke-width="1">
+              <rect x="58" y="114" width="18" height="18" rx="2"/>
+              <rect x="80" y="114" width="18" height="18" rx="2"/>
+              <rect x="102" y="114" width="18" height="18" rx="2"/>
+              <rect x="124" y="114" width="18" height="18" rx="2"/>
+              <rect x="58" y="136" width="18" height="18" rx="2"/>
+              <rect x="80" y="136" width="18" height="18" rx="2"/>
+              <rect x="102" y="136" width="18" height="18" rx="2"/>
+              <rect x="124" y="136" width="18" height="18" rx="2"/>
+            </g>
+            <!-- Drive activity LEDs -->
+            <rect x="61" y="129" width="12" height="2" rx="1" fill="#3b82f6" opacity="0.8" class="led-pulse"/>
+            <rect x="83" y="129" width="12" height="2" rx="1" fill="#22c55e" opacity="0.8" class="led-pulse-2"/>
+            <rect x="105" y="129" width="12" height="2" rx="1" fill="#3b82f6" opacity="0.8" class="led-pulse-3"/>
+            <rect x="127" y="129" width="12" height="2" rx="1" fill="#22c55e" opacity="0.6"/>
+            <!-- CPU bar -->
+            <rect x="152" y="114" width="90" height="8" rx="2" fill="#0a1e33"/>
+            <rect x="154" y="115" width="65" height="6" rx="1" fill="#FF9900" opacity="0.7"/>
+            <text x="152" y="134" fill="#64748b" font-size="6" font-family="JetBrains Mono,monospace">CPU 72% · MEM 85% · DISK OK</text>
+            <!-- Server label -->
+            <text x="152" y="148" fill="#FF9900" font-size="8" font-family="JetBrains Mono,monospace" font-weight="600">AWS · EC2 WORKER NODE</text>
+            <!-- Status LEDs right -->
+            <circle cx="290" cy="118" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse"/>
+            <circle cx="305" cy="118" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse-2"/>
+            <circle cx="320" cy="118" r="4" fill="#3b82f6" filter="url(#glow)" class="led-pulse-3"/>
+            <!-- Fan grills -->
+            <g stroke="#1a3050" stroke-width="1" fill="none">
+              <circle cx="300" cy="140" r="7"/>
+              <circle cx="300" cy="140" r="4"/>
+              <line x1="300" y1="133" x2="300" y2="147"/>
+              <line x1="293" y1="140" x2="307" y2="140"/>
+              <circle cx="320" cy="140" r="7"/>
+              <circle cx="320" cy="140" r="4"/>
+              <line x1="320" y1="133" x2="320" y2="147"/>
+              <line x1="313" y1="140" x2="327" y2="140"/>
+            </g>
+          </g>
+
+          <!-- === DATA FLOW LINE === -->
+          <line x1="44" y1="163" x2="336" y2="163" stroke="#22c55e" stroke-width="1" opacity="0.3" class="data-flow"/>
+
+          <!-- === SERVER 2 - AZURE === -->
+          <g class="rack-unit">
+            <rect x="44" y="166" width="292" height="54" rx="4" fill="url(#serverUnit)" stroke="#1e3a60" stroke-width="1.5"/>
+            <rect x="44" y="166" width="6" height="54" rx="2" fill="#3b82f6" opacity="0.8"/>
+            <!-- Drive bays -->
+            <g fill="#0d1a2e" stroke="#192840" stroke-width="1">
+              <rect x="58" y="174" width="18" height="18" rx="2"/>
+              <rect x="80" y="174" width="18" height="18" rx="2"/>
+              <rect x="102" y="174" width="18" height="18" rx="2"/>
+              <rect x="124" y="174" width="18" height="18" rx="2"/>
+              <rect x="58" y="196" width="18" height="18" rx="2"/>
+              <rect x="80" y="196" width="18" height="18" rx="2"/>
+            </g>
+            <rect x="61" y="189" width="12" height="2" rx="1" fill="#3b82f6" class="led-pulse-2"/>
+            <rect x="83" y="189" width="12" height="2" rx="1" fill="#3b82f6" class="led-pulse"/>
+            <rect x="105" y="189" width="12" height="2" rx="1" fill="#22c55e" class="led-pulse-3"/>
+            <!-- CPU -->
+            <rect x="152" y="174" width="90" height="8" rx="2" fill="#0a1828"/>
+            <rect x="154" y="175" width="48" height="6" rx="1" fill="#3b82f6" opacity="0.7"/>
+            <text x="152" y="194" fill="#64748b" font-size="6" font-family="JetBrains Mono,monospace">CPU 48% · MEM 62% · DISK OK</text>
+            <text x="152" y="208" fill="#3b82f6" font-size="8" font-family="JetBrains Mono,monospace" font-weight="600">AZURE · AKS CONTROL PLANE</text>
+            <circle cx="290" cy="178" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse-3"/>
+            <circle cx="305" cy="178" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse"/>
+            <circle cx="320" cy="178" r="4" fill="#3b82f6" filter="url(#glow)"/>
+            <g stroke="#192840" stroke-width="1" fill="none">
+              <circle cx="300" cy="200" r="7"/><circle cx="300" cy="200" r="4"/>
+              <line x1="300" y1="193" x2="300" y2="207"/><line x1="293" y1="200" x2="307" y2="200"/>
+              <circle cx="320" cy="200" r="7"/><circle cx="320" cy="200" r="4"/>
+              <line x1="320" y1="193" x2="320" y2="207"/><line x1="313" y1="200" x2="327" y2="200"/>
+            </g>
+          </g>
+
+          <!-- === DATA FLOW LINE 2 === -->
+          <line x1="44" y1="223" x2="336" y2="223" stroke="#3b82f6" stroke-width="1" opacity="0.3" class="data-flow"/>
+
+          <!-- === SERVER 3 - KUBERNETES === -->
+          <g class="rack-unit">
+            <rect x="44" y="226" width="292" height="54" rx="4" fill="url(#serverUnit)" stroke="#1e3a60" stroke-width="1.5"/>
+            <rect x="44" y="226" width="6" height="54" rx="2" fill="#8b5cf6" opacity="0.8"/>
+            <g fill="#0d1a2e" stroke="#192840" stroke-width="1">
+              <rect x="58" y="234" width="18" height="18" rx="2"/>
+              <rect x="80" y="234" width="18" height="18" rx="2"/>
+              <rect x="102" y="234" width="18" height="18" rx="2"/>
+              <rect x="58" y="256" width="18" height="18" rx="2"/>
+              <rect x="80" y="256" width="18" height="18" rx="2"/>
+              <rect x="102" y="256" width="18" height="18" rx="2"/>
+            </g>
+            <rect x="61" y="249" width="12" height="2" rx="1" fill="#8b5cf6" class="led-pulse"/>
+            <rect x="83" y="249" width="12" height="2" rx="1" fill="#22c55e" class="led-pulse-2"/>
+            <rect x="105" y="249" width="12" height="2" rx="1" fill="#8b5cf6" class="led-pulse-3"/>
+            <rect x="152" y="234" width="90" height="8" rx="2" fill="#0a1828"/>
+            <rect x="154" y="235" width="80" height="6" rx="1" fill="#8b5cf6" opacity="0.7"/>
+            <text x="152" y="254" fill="#64748b" font-size="6" font-family="JetBrains Mono,monospace">PODS: 47/50 · HEALTHY</text>
+            <text x="152" y="268" fill="#8b5cf6" font-size="8" font-family="JetBrains Mono,monospace" font-weight="600">K8S · WORKER NODE ×3</text>
+            <circle cx="290" cy="238" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse-2"/>
+            <circle cx="305" cy="238" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse-3"/>
+            <circle cx="320" cy="238" r="4" fill="#8b5cf6" filter="url(#glow)" class="led-pulse"/>
+            <g stroke="#192840" stroke-width="1" fill="none">
+              <circle cx="295" cy="262" r="7"/><circle cx="295" cy="262" r="4"/>
+              <line x1="295" y1="255" x2="295" y2="269"/><line x1="288" y1="262" x2="302" y2="262"/>
+              <circle cx="315" cy="262" r="7"/><circle cx="315" cy="262" r="4"/>
+              <line x1="315" y1="255" x2="315" y2="269"/><line x1="308" y1="262" x2="322" y2="262"/>
+              <circle cx="335" cy="262" r="5"/><circle cx="335" cy="262" r="3"/>
+            </g>
+          </g>
+
+          <!-- === UPS / POWER DISTRIBUTION === -->
+          <g class="rack-unit">
+            <rect x="44" y="286" width="292" height="36" rx="3" fill="#1a1a2e" stroke="#2a2a4a" stroke-width="1"/>
+            <text x="52" y="301" fill="#6366f1" font-size="7" font-family="JetBrains Mono,monospace">UPS · PDU · POWER DISTRIBUTION</text>
+            <!-- Power bars -->
+            <rect x="52" y="305" width="180" height="6" rx="2" fill="#0d0d1f"/>
+            <rect x="54" y="306" width="120" height="4" rx="1.5">
+              <animate attributeName="width" values="120;140;120" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="fill" values="#22c55e;#f59e0b;#22c55e" dur="2s" repeatCount="indefinite"/>
+            </rect>
+            <text x="240" y="309" fill="#4ade80" font-size="7" font-family="JetBrains Mono,monospace">85% LOAD</text>
+            <!-- Status LEDs -->
+            <circle cx="295" cy="302" r="4" fill="#22c55e" filter="url(#glow)" class="led-pulse"/>
+            <circle cx="310" cy="302" r="4" fill="#22c55e" filter="url(#glow)" class="led-pulse-2"/>
+            <circle cx="325" cy="302" r="4" fill="#22c55e" filter="url(#glow)"/>
+          </g>
+
+          <!-- === CABLE MANAGEMENT === -->
+          <rect x="44" y="326" width="292" height="20" rx="3" fill="#131e30" stroke="#1e2d44" stroke-width="1"/>
+          <text x="52" y="339" fill="#374151" font-size="6" font-family="JetBrains Mono,monospace">─────── CABLE MANAGEMENT ───────</text>
+
+          <!-- === SERVER 4 - TERRAFORM / IaC === -->
+          <g class="rack-unit">
+            <rect x="44" y="350" width="292" height="54" rx="4" fill="url(#serverUnit)" stroke="#1e3a60" stroke-width="1.5"/>
+            <rect x="44" y="350" width="6" height="54" rx="2" fill="#7c3aed" opacity="0.8"/>
+            <g fill="#0d1a2e" stroke="#192840" stroke-width="1">
+              <rect x="58" y="358" width="18" height="38" rx="2"/>
+              <rect x="80" y="358" width="18" height="38" rx="2"/>
+              <rect x="102" y="358" width="18" height="38" rx="2"/>
+              <rect x="124" y="358" width="18" height="38" rx="2"/>
+            </g>
+            <!-- Storage bars -->
+            <rect x="62" y="386" width="10" height="4" rx="1" fill="#7c3aed" opacity="0.8" class="led-pulse-2"/>
+            <rect x="84" y="386" width="10" height="4" rx="1" fill="#22c55e" opacity="0.8" class="led-pulse"/>
+            <rect x="106" y="386" width="10" height="4" rx="1" fill="#7c3aed" opacity="0.6" class="led-pulse-3"/>
+            <rect x="128" y="386" width="10" height="4" rx="1" fill="#22c55e" opacity="0.7"/>
+            <rect x="152" y="358" width="90" height="8" rx="2" fill="#0a1828"/>
+            <rect x="154" y="359" width="55" height="6" rx="1" fill="#7c3aed" opacity="0.7"/>
+            <text x="152" y="378" fill="#64748b" font-size="6" font-family="JetBrains Mono,monospace">STATE: APPLIED · 247 RESOURCES</text>
+            <text x="152" y="392" fill="#a78bfa" font-size="8" font-family="JetBrains Mono,monospace" font-weight="600">TERRAFORM · IaC ENGINE</text>
+            <circle cx="305" cy="358" r="5" fill="#22c55e" filter="url(#glow)" class="led-pulse"/>
+            <circle cx="320" cy="358" r="4" fill="#22c55e" filter="url(#glow)" class="led-pulse-3"/>
+          </g>
+
+          <!-- === BOTTOM CABLE TRAY === -->
+          <g opacity="0.7">
+            <path d="M50 408 Q 50 440 80 445 Q 120 450 160 448" stroke="#3b82f6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M75 408 Q 80 435 100 442 Q 130 450 170 448" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M100 408 Q 110 432 130 440 Q 155 448 190 447" stroke="#f59e0b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M125 408 Q 140 430 160 438 Q 185 446 210 447" stroke="#ef4444" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M310 408 Q 310 440 280 445 Q 240 450 200 448" stroke="#8b5cf6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M330 408 Q 325 435 295 442 Q 260 450 220 448" stroke="#3b82f6" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- === MONITORING TERMINAL overlay === -->
+          <g filter="url(#glow)">
+            <text x="190" y="430" text-anchor="middle" fill="#22c55e" font-size="8" font-family="JetBrains Mono,monospace" opacity="0.6">■ ALL SYSTEMS OPERATIONAL ■</text>
+          </g>
+
+          <!-- Ambient scan line effect -->
+          <rect x="42" y="28" width="296" height="2" opacity="0.1" fill="white">
+            <animate attributeName="y" values="28;454;28" dur="4s" repeatCount="indefinite" calcMode="linear"/>
+          </rect>
+        </svg>
+
+        <!-- Bottom stats bar -->
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          <div class="bg-white/5 rounded-xl p-3 text-center border border-green-500/20">
+            <div class="text-green-400 text-lg font-bold mono">99.9%</div>
+            <div class="text-white/40 text-xs mt-0.5">Uptime SLA</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3 text-center border border-blue-500/20">
+            <div class="text-blue-400 text-lg font-bold mono">10GbE</div>
+            <div class="text-white/40 text-xs mt-0.5">Network</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3 text-center border border-purple-500/20">
+            <div class="text-purple-400 text-lg font-bold mono">NVMe</div>
+            <div class="text-white/40 text-xs mt-0.5">Storage</div>
+          </div>
+        </div>
+        <p class="text-center text-white/30 text-xs mt-3 mono">Training environment · Bengaluru DC</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30">
+    <span class="text-xs font-medium tracking-widest uppercase">Scroll to explore</span>
+    <div class="w-5 h-8 border border-white/20 rounded-full flex items-start justify-center pt-1.5">
+      <div class="w-1 h-2 bg-white/40 rounded-full" style="animation: scroll-dot 1.5s ease-in-out infinite;">
+        <style>@keyframes scroll-dot{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(6px);opacity:0.3}}</style>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TICKER — HIRING COMPANIES
+═══════════════════════════════════════════════ -->
+<section class="bg-primary py-5 overflow-hidden" aria-label="Hiring partner companies">
+  <div class="flex items-center gap-4 mb-0">
+    <div class="bg-white/10 px-5 py-3 text-white text-xs font-bold uppercase tracking-widest whitespace-nowrap flex-shrink-0">
+      Our Alumni Work At
+    </div>
+    <div class="ticker-wrap flex-1">
+      <div class="ticker">
+        <!-- First set -->
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Amazon Web Services</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Microsoft Azure</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Infosys</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Wipro Technologies</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">TCS</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">HCL Technologies</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Accenture</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Cognizant</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Capgemini</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Tech Mahindra</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">IBM India</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Oracle</span>
+        <span class="text-white/20">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Amazon Web Services</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Microsoft Azure</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Infosys</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Wipro Technologies</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">TCS</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">HCL Technologies</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Accenture</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Cognizant</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Capgemini</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Tech Mahindra</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">IBM India</span>
+        <span class="text-white/20">✦</span>
+        <span class="text-white/60 font-bold text-sm whitespace-nowrap">Oracle</span>
+        <span class="text-white/20">✦</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION A — THICK BRAIN TRAINING IMPACT
+     (Our institute's own numbers)
+═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white" aria-labelledby="institute-stats-heading">
+  <div class="max-w-[1280px] mx-auto px-8">
+
+    <!-- Section header -->
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bg-primary/8 border border-primary/15 rounded-full px-5 py-2 mb-4">
+        <span class="material-symbols-outlined text-primary text-base filled">school</span>
+        <span class="text-sm font-bold text-primary uppercase tracking-widest">Our Training Impact</span>
+      </div>
+      <h2 id="institute-stats-heading" class="text-3xl md:text-4xl font-extrabold text-on-surface">
+        What Thick Brain has delivered — in numbers
+      </h2>
+      <p class="text-on-variant mt-3 max-w-xl mx-auto">Real outcomes from real students. Here's what our training translates to in careers, salaries, and industry connections.</p>
+    </div>
+
+    <!-- 4 large animated counters -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+      <!-- Trained -->
+      <div class="relative bg-white rounded-3xl border-2 border-primary/10 p-8 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-1 group">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-primary to-primary/40 rounded-t-3xl"></div>
+        <div class="w-14 h-14 bg-primary/8 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/15 transition-colors">
+          <span class="material-symbols-outlined text-primary text-2xl filled">people</span>
+        </div>
+        <div class="flex items-end justify-center gap-1">
+          <span class="text-5xl font-extrabold text-primary counter" data-target="10000" style="line-height:1;">0</span>
+          <span class="text-2xl font-bold text-primary mb-1">+</span>
+        </div>
+        <div class="text-base font-bold text-on-surface mt-3">Engineers Trained</div>
+        <div class="text-sm text-on-variant mt-1">Across India — and growing</div>
+      </div>
+
+      <!-- Partners -->
+      <div class="relative bg-white rounded-3xl border-2 border-secondary/15 p-8 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-1 group">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-secondary to-secondary/40 rounded-t-3xl"></div>
+        <div class="w-14 h-14 bg-secondary/8 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/15 transition-colors">
+          <span class="material-symbols-outlined text-secondary text-2xl filled">handshake</span>
+        </div>
+        <div class="flex items-end justify-center gap-1">
+          <span class="text-5xl font-extrabold text-secondary counter" data-target="1000" style="line-height:1;">0</span>
+          <span class="text-2xl font-bold text-secondary mb-1">+</span>
+        </div>
+        <div class="text-base font-bold text-on-surface mt-3">Hiring Partners</div>
+        <div class="text-sm text-on-variant mt-1">MNCs, startups & product firms</div>
+      </div>
+
+      <!-- Salary Hike -->
+      <div class="relative bg-white rounded-3xl border-2 p-8 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-1 group" style="border-color:rgba(124,58,237,0.15);">
+        <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl" style="background:linear-gradient(90deg,#7c3aed,rgba(124,58,237,0.4));"></div>
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors" style="background:rgba(124,58,237,0.08);">
+          <span class="material-symbols-outlined text-2xl filled" style="color:#7c3aed;">trending_up</span>
+        </div>
+        <div class="flex items-end justify-center gap-1">
+          <span class="text-5xl font-extrabold counter" data-target="70" style="line-height:1;color:#7c3aed;">0</span>
+          <span class="text-2xl font-bold mb-1" style="color:#7c3aed;">%+</span>
+        </div>
+        <div class="text-base font-bold text-on-surface mt-3">Avg Salary Hike</div>
+        <div class="text-sm text-on-variant mt-1">Reported after certification</div>
+      </div>
+
+      <!-- Placements -->
+      <div class="relative bg-white rounded-3xl border-2 p-8 text-center overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-1 group" style="border-color:rgba(255,153,0,0.2);">
+        <div class="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl" style="background:linear-gradient(90deg,#FF9900,rgba(255,153,0,0.4));"></div>
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors" style="background:rgba(255,153,0,0.08);">
+          <span class="material-symbols-outlined text-2xl filled" style="color:#FF9900;">workspace_premium</span>
+        </div>
+        <div class="flex items-end justify-center gap-1">
+          <span class="text-5xl font-extrabold counter" data-target="1200" style="line-height:1;color:#FF9900;">0</span>
+          <span class="text-2xl font-bold mb-1" style="color:#FF9900;">+</span>
+        </div>
+        <div class="text-base font-bold text-on-surface mt-3">Successful Placements</div>
+        <div class="text-sm text-on-variant mt-1">Bengaluru, remote & abroad</div>
+      </div>
+    </div>
+
+    <!-- Additional proof row -->
+    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+      <div class="flex items-center gap-3 bg-surface-low rounded-2xl px-5 py-4 border border-gray-100">
+        <span class="material-symbols-outlined text-primary filled">verified</span>
+        <div>
+          <div class="font-bold text-on-surface text-sm">9+ Courses</div>
+          <div class="text-xs text-on-variant">Live certification tracks</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 bg-surface-low rounded-2xl px-5 py-4 border border-gray-100">
+        <span class="material-symbols-outlined text-secondary filled">star</span>
+        <div>
+          <div class="font-bold text-on-surface text-sm">4.8 / 5 Rating</div>
+          <div class="text-xs text-on-variant">Average student score</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 bg-surface-low rounded-2xl px-5 py-4 border border-gray-100">
+        <span class="material-symbols-outlined filled" style="color:#7c3aed;">support_agent</span>
+        <div>
+          <div class="font-bold text-on-surface text-sm">24 / 7 Support</div>
+          <div class="text-xs text-on-variant">Trainer access & helpdesk</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 bg-surface-low rounded-2xl px-5 py-4 border border-gray-100">
+        <span class="material-symbols-outlined filled" style="color:#FF9900;">schedule</span>
+        <div>
+          <div class="font-bold text-on-surface text-sm">Flexible Batches</div>
+          <div class="text-xs text-on-variant">Weekday, weekend & evening</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION B — CLOUD & DEVOPS MARKET INTELLIGENCE
+     (Global industry data — why the skills matter NOW)
+═══════════════════════════════════════════════ -->
+<section class="py-20" style="background:linear-gradient(160deg,#050e1f 0%,#00236f 50%,#003d35 100%);" aria-labelledby="market-stats-heading">
+  <div class="max-w-[1280px] mx-auto px-8">
+
+    <!-- Section header -->
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-5 py-2 mb-4">
+        <span class="material-symbols-outlined text-green-400 text-base filled">bar_chart</span>
+        <span class="text-sm font-bold text-white/80 uppercase tracking-widest">Cloud & DevOps Market 2025</span>
+      </div>
+      <h2 id="market-stats-heading" class="text-3xl md:text-4xl font-extrabold text-white">
+        Why cloud skills are the <span style="color:#FF9900;">most valuable</span> right now
+      </h2>
+      <p class="text-white/60 mt-3 max-w-2xl mx-auto">The global cloud market is accelerating at unprecedented speed. These are the industry benchmarks your future employer is responding to — and why they're urgently hiring.</p>
+    </div>
+
+    <!-- 8 market stat cards in a 4x2 grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5 reveal">
+
+      <!-- Card 1 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-blue-300 text-lg filled">cloud_done</span>
+        </div>
+        <div class="text-3xl font-extrabold text-white">90%+</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">Enterprise Cloud Usage</div>
+        <div class="text-xs text-white/45 mt-1">of companies globally</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-green-300 text-lg filled">payments</span>
+        </div>
+        <div class="text-3xl font-extrabold" style="color:#6ee7b7;">$90.9B</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">Global Cloud Spend</div>
+        <div class="text-xs text-white/45 mt-1">in Q1 2025 alone</div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-purple-300 text-lg filled">account_tree</span>
+        </div>
+        <div class="text-3xl font-extrabold text-purple-300">82%</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">Hybrid / Multi-Cloud</div>
+        <div class="text-xs text-white/45 mt-1">operating model adoption</div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-orange-300 text-lg filled">group</span>
+        </div>
+        <div class="text-3xl font-extrabold" style="color:#fdba74;">15.6M+</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">Cloud-Native Developers</div>
+        <div class="text-xs text-white/45 mt-1">worldwide workforce</div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-cyan-300 text-lg filled">cloud_sync</span>
+        </div>
+        <div class="text-3xl font-extrabold text-cyan-300">65%</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">AWS · Azure · GCP</div>
+        <div class="text-xs text-white/45 mt-1">combined global market share</div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-teal-300 text-lg filled">settings_suggest</span>
+        </div>
+        <div class="text-3xl font-extrabold text-teal-300">84%</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">DevOps Adoption Rate</div>
+        <div class="text-xs text-white/45 mt-1">companies using ≥1 practice</div>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-indigo-300 text-lg filled">hub</span>
+        </div>
+        <div class="text-3xl font-extrabold text-indigo-300">82%</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">Kubernetes in Production</div>
+        <div class="text-xs text-white/45 mt-1">cloud-native organisations</div>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="rounded-2xl p-6 text-center border border-white/10 hover:border-white/25 transition-all hover:-translate-y-1" style="background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center mx-auto mb-3">
+          <span class="material-symbols-outlined text-rose-300 text-lg filled">engineering</span>
+        </div>
+        <div class="text-3xl font-extrabold text-rose-300">58%</div>
+        <div class="text-sm font-semibold text-white/80 mt-2">Cloud-Native Workforce</div>
+        <div class="text-xs text-white/45 mt-1">backend & ops professionals</div>
+      </div>
+
+    </div>
+
+    <!-- Bottom insight banner -->
+    <div class="mt-10 rounded-2xl border border-white/10 p-6 flex flex-col md:flex-row items-center gap-6 reveal" style="background:rgba(255,153,0,0.08);border-color:rgba(255,153,0,0.2);">
+      <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background:rgba(255,153,0,0.15);">
+        <span class="material-symbols-outlined text-3xl filled" style="color:#FF9900;">lightbulb</span>
+      </div>
+      <div class="flex-1 text-center md:text-left">
+        <div class="text-white font-bold text-lg">The bottom line for your career</div>
+        <div class="text-white/60 text-sm mt-1 max-w-2xl">Cloud and DevOps roles are among the <strong class="text-white/80">top 5 fastest-growing IT jobs in India</strong>. With $90.9B spent in a single quarter and 84% of companies actively adopting DevOps, the demand for skilled engineers vastly outpaces supply — making this the best time to upskill.</div>
+      </div>
+      <a href="course-catalog.html" class="flex-shrink-0 flex items-center gap-2 font-bold px-6 py-3 rounded-xl transition-all" style="background:#FF9900;color:#000;">
+        Start Upskilling
+        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHAT WE OFFER
+═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white" aria-labelledby="offer-heading">
+  <div class="max-w-[1280px] mx-auto px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Graphic -->
+      <div class="reveal">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl" style="background:linear-gradient(135deg,#00236f,#006a61); aspect-ratio:4/3;">
+          <!-- Grid pattern -->
+          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:30px 30px;"></div>
+
+          <!-- Floating stat cards -->
+          <div class="float-up absolute top-8 left-8 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-[#FF9900]/20 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-[#FF9900]">cloud_done</span>
+              </div>
+              <div>
+                <div class="text-white font-bold text-lg">AWS Certified</div>
+                <div class="text-white/60 text-xs">SAA-C03 Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-up-2 absolute top-8 right-8 bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 bg-blue-400/20 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-blue-300">hub</span>
+              </div>
+              <div>
+                <div class="text-white font-bold">K8s Cluster</div>
+                <div class="text-white/60 text-xs">50 nodes live</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Central graphic: CI/CD pipeline SVG -->
+          <svg viewBox="0 0 400 240" class="absolute inset-0 w-full h-full opacity-60" style="margin-top:60px;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Pipeline stages -->
+            <g fill="none">
+              <!-- Stage nodes -->
+              <circle cx="60" cy="120" r="28" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+              <text x="60" y="115" text-anchor="middle" fill="white" font-size="8" font-family="Sora,sans-serif" font-weight="700">CODE</text>
+              <text x="60" y="127" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="6" font-family="JetBrains Mono,monospace">git push</text>
+
+              <circle cx="160" cy="120" r="28" fill="rgba(255,255,255,0.08)" stroke="rgba(34,197,94,0.6)" stroke-width="2"/>
+              <text x="160" y="115" text-anchor="middle" fill="white" font-size="8" font-family="Sora,sans-serif" font-weight="700">BUILD</text>
+              <text x="160" y="127" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="6" font-family="JetBrains Mono,monospace">jenkins</text>
+
+              <circle cx="260" cy="120" r="28" fill="rgba(255,255,255,0.08)" stroke="rgba(59,130,246,0.6)" stroke-width="2"/>
+              <text x="260" y="115" text-anchor="middle" fill="white" font-size="8" font-family="Sora,sans-serif" font-weight="700">TEST</text>
+              <text x="260" y="127" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="6" font-family="JetBrains Mono,monospace">sonarqube</text>
+
+              <circle cx="360" cy="120" r="28" fill="rgba(255,255,255,0.08)" stroke="rgba(255,153,0,0.6)" stroke-width="2"/>
+              <text x="360" y="115" text-anchor="middle" fill="white" font-size="8" font-family="Sora,sans-serif" font-weight="700">DEPLOY</text>
+              <text x="360" y="127" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="6" font-family="JetBrains Mono,monospace">k8s</text>
+
+              <!-- Arrows -->
+              <line x1="88" y1="120" x2="132" y2="120" stroke="rgba(34,197,94,0.6)" stroke-width="2" stroke-dasharray="6 3"/>
+              <polygon points="132,115 142,120 132,125" fill="rgba(34,197,94,0.6)"/>
+              <line x1="188" y1="120" x2="232" y2="120" stroke="rgba(59,130,246,0.6)" stroke-width="2" stroke-dasharray="6 3"/>
+              <polygon points="232,115 242,120 232,125" fill="rgba(59,130,246,0.6)"/>
+              <line x1="288" y1="120" x2="332" y2="120" stroke="rgba(255,153,0,0.6)" stroke-width="2" stroke-dasharray="6 3"/>
+              <polygon points="332,115 342,120 332,125" fill="rgba(255,153,0,0.6)"/>
+            </g>
+          </svg>
+
+          <!-- Bottom stat -->
+          <div class="float-up-3 absolute bottom-8 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-md rounded-2xl px-6 py-3 border border-white/20">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-white text-sm font-semibold">CI/CD Pipeline Live</span>
+              </div>
+              <span class="text-white/40">|</span>
+              <span class="text-white/70 text-xs mono">Deploy time: 4m 32s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="reveal space-y-6">
+        <p class="text-sm font-bold text-primary uppercase tracking-widest">What We Offer</p>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-on-surface leading-tight">
+          Career-grade cloud training — <span class="text-primary">not just theory</span>
+        </h2>
+        <p class="text-on-variant text-lg leading-relaxed">
+          At Thick Brain Technology, every concept is taught through <strong>live infrastructure scenarios</strong>. We don't simulate the cloud — you operate real environments from day one. Our curriculum mirrors what Fortune 500 engineering teams face in production.
+        </p>
+        <p class="text-on-variant leading-relaxed">
+          We recognize that quality education must be accessible. That's why we offer <strong>flexible batch timings, EMI options, and group discounts</strong> — because economic constraints should never block technical ambition.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 pt-2">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-primary text-base">live_tv</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm">Live Instructor Sessions</div>
+              <div class="text-xs text-on-variant mt-0.5">Real-time Q&A, not pre-recorded</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-secondary text-base">science</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm">Sandboxed Lab Access</div>
+              <div class="text-xs text-on-variant mt-0.5">Real cloud, zero billing risk</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-purple-600 text-base">description</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm">Resume & Interview Prep</div>
+              <div class="text-xs text-on-variant mt-0.5">ATS-optimized profiles</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-orange-500 text-base">handshake</span>
+            </div>
+            <div>
+              <div class="font-semibold text-on-surface text-sm">Placement Drive Access</div>
+              <div class="text-xs text-on-variant mt-0.5">1,000+ partner companies</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="course-catalog.html" class="inline-flex items-center gap-2 bg-primary text-white font-bold px-7 py-3.5 rounded-xl hover:bg-primary-dark transition-all shadow-lg">
+          Explore All Courses
+          <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TOOLS ECOSYSTEM
+═══════════════════════════════════════════════ -->
+<section class="py-16 bg-surface-low" aria-labelledby="tools-heading">
+  <div class="max-w-[1280px] mx-auto px-8 text-center reveal">
+    <p class="text-sm font-bold text-primary uppercase tracking-widest mb-3">Tools Ecosystem</p>
+    <h2 id="tools-heading" class="text-2xl md:text-3xl font-extrabold text-on-surface mb-3">🔥 Industry Tools You'll Master</h2>
+    <p class="text-on-variant mb-10 max-w-xl mx-auto">These are the exact tools enterprise DevOps teams and cloud architects use daily — and what hiring managers screen for.</p>
+
+    <div class="flex flex-wrap justify-center gap-3">
+      <span class="tool-chip"><span class="tool-dot" style="background:#FF9900;"></span>AWS</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#0078d4;"></span>Azure</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#4285f4;"></span>GCP</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#326ce5;"></span>Kubernetes</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#099cec;"></span>Docker</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#7c3aed;"></span>Terraform</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#cc0000;"></span>Ansible</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#D24939;"></span>Jenkins</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#f05033;"></span>Git / GitHub</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#c71a36;"></span>Maven</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#02303a;"></span>Gradle</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#1AAA55;"></span>Nexus</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#e67e22;"></span>SonarQube</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#00b3ee;"></span>Argo CD</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#E6522C;"></span>Prometheus</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#F46800;"></span>Grafana</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#005571;"></span>ELK Stack</span>
+      <span class="tool-chip"><span class="tool-dot" style="background:#306998;"></span>Python</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FEATURED COURSES
+═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white" aria-labelledby="courses-heading">
+  <div class="max-w-[1280px] mx-auto px-8">
+    <div class="flex justify-between items-end mb-12 reveal">
+      <div>
+        <p class="text-sm font-bold text-primary uppercase tracking-widest mb-2">Courses</p>
+        <h2 id="courses-heading" class="text-3xl md:text-4xl font-extrabold text-on-surface">Top Technical Specializations</h2>
+        <p class="text-on-variant mt-2 max-w-lg">Industry-aligned curricula built with input from hiring managers at top MNCs.</p>
+      </div>
+      <a href="course-catalog.html" class="hidden md:flex items-center gap-1 text-primary font-semibold hover:underline text-sm">
+        View all 9 courses <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+
+      <!-- AWS Card -->
+      <article class="course-card" aria-label="AWS Solution Architect course">
+        <div class="relative overflow-hidden" style="height:160px;background:linear-gradient(135deg,#1a1a2e,#16213e);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 100 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amazon Web Services" style="display:block;width:160px;">
+  <defs>
+    <linearGradient id="awsTextG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF9900"/>
+      <stop offset="100%" stop-color="#FFB84D"/>
+    </linearGradient>
+  </defs>
+  <!-- AWS wordmark using text — always renders correctly -->
+  <text x="50" y="28"
+    text-anchor="middle"
+    font-family="Arial Black, Arial, sans-serif"
+    font-weight="900"
+    font-size="26"
+    letter-spacing="2"
+    fill="url(#awsTextG)">AWS</text>
+  <!-- Smile arc: centered under "AWS" text (x=50 is center of viewBox) -->
+  <!-- Arc goes from x=14 to x=78 with peak at bottom center x=50 -->
+  <path d="M14 36 Q50 50 78 36" fill="none" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Arrow tip at the right end of the smile -->
+  <path d="M74 33 L80 37 L75 42" fill="none" stroke="#FF9900" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+          </div>
+          <span class="absolute top-3 right-3 bg-[#FF9900]/20 border border-[#FF9900]/40 text-[#FF9900] text-xs font-bold px-3 py-1 rounded-full">Cloud</span>
+          <span class="absolute top-3 left-3 bg-white/10 text-white/70 text-xs font-medium px-3 py-1 rounded-full">SAA-C03</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-on-surface text-lg mb-2">AWS Solution Architect Associate</h3>
+          <p class="text-on-variant text-sm leading-relaxed mb-4">Master EC2, S3, Lambda, VPC, and IAM. Build fault-tolerant, scalable cloud architectures with 25+ hands-on labs.</p>
+          <div class="flex items-center gap-4 text-xs text-on-variant mb-4 border-t border-gray-100 pt-4">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>48 Hours</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">science</span>25+ Labs</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">workspace_premium</span>Certificate</span>
+          </div>
+          <a href="aws-solution-architect.html" class="card-cta block w-full text-center py-3 rounded-xl bg-surface-low text-primary font-bold text-sm transition-all">Learn More →</a>
+        </div>
+      </article>
+
+      <!-- Azure Card -->
+      <article class="course-card" aria-label="Azure Administration course">
+        <div class="relative overflow-hidden" style="height:160px;background:linear-gradient(135deg,#1a1a2e,#0078d4);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 96 96" width="72" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="az1" x1="0" y1="100%" x2="100%" y2="0%"><stop offset="0" stop-color="#114a8b"/><stop offset="1" stop-color="#0669bc"/></linearGradient><linearGradient id="az3" x1="0" y1="0" x2="100%" y2="100%"><stop offset="0" stop-color="#3ccbf4"/><stop offset="1" stop-color="#2892df"/></linearGradient></defs>
+              <path fill="url(#az1)" d="M33.34.05h26.04L26.83 89.03a4.18 4.18 0 0 1-3.96 2.81H4.15A4.18 4.18 0 0 1 .2 86.24L29.38 2.86A4.18 4.18 0 0 1 33.34.05z"/>
+              <path fill="#0078d4" d="M71.17 60.62H29.94a1.93 1.93 0 0 0-1.32 3.33l26.67 24.87a4.18 4.18 0 0 0 2.85 1.02h23.59z"/>
+              <path fill="url(#az3)" d="M66.62 2.86A4.18 4.18 0 0 0 62.66.05H33.64a4.18 4.18 0 0 1 3.96 2.81L66.8 86.25a4.18 4.18 0 0 1-3.96 5.59h29.01a4.18 4.18 0 0 0 3.96-5.59z"/>
+            </svg>
+          </div>
+          <span class="absolute top-3 right-3 bg-blue-500/20 border border-blue-400/40 text-blue-300 text-xs font-bold px-3 py-1 rounded-full">Cloud</span>
+          <span class="absolute top-3 left-3 bg-white/10 text-white/70 text-xs font-medium px-3 py-1 rounded-full">AZ-104</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-on-surface text-lg mb-2">Azure Administration Associate</h3>
+          <p class="text-on-variant text-sm leading-relaxed mb-4">Administer Azure subscriptions, secure identities with Active Directory, and manage AKS containerized workloads.</p>
+          <div class="flex items-center gap-4 text-xs text-on-variant mb-4 border-t border-gray-100 pt-4">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>40 Hours</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">science</span>20+ Labs</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">workspace_premium</span>Certificate</span>
+          </div>
+          <a href="course-catalog.html" class="card-cta block w-full text-center py-3 rounded-xl bg-surface-low text-primary font-bold text-sm transition-all">Learn More →</a>
+        </div>
+      </article>
+
+      <!-- DevOps Card -->
+      <article class="course-card" aria-label="Core DevOps Bootcamp course">
+        <div class="relative overflow-hidden" style="height:160px;background:linear-gradient(135deg,#1a1a2e,#006a61);">
+          <div class="absolute inset-0 flex items-center justify-center flex-col gap-3">
+            <div class="flex gap-3">
+              <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center border border-white/20">
+                <span class="material-symbols-outlined text-white">settings_suggest</span>
+              </div>
+              <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center border border-white/20">
+                <span class="material-symbols-outlined text-white">dock</span>
+              </div>
+              <div class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center border border-white/20">
+                <span class="material-symbols-outlined text-white">hub</span>
+              </div>
+            </div>
+            <span class="text-white font-bold text-base">DevOps & SRE Bootcamp</span>
+          </div>
+          <span class="absolute top-3 right-3 bg-green-500/20 border border-green-400/40 text-green-300 text-xs font-bold px-3 py-1 rounded-full">DevOps</span>
+          <span class="absolute top-3 left-3 bg-white/10 text-white/70 text-xs font-medium px-3 py-1 rounded-full">Beginner Friendly</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-bold text-on-surface text-lg mb-2">Core DevOps for Beginners</h3>
+          <p class="text-on-variant text-sm leading-relaxed mb-4">Complete CI/CD pipeline engineering: Jenkins, Docker, Kubernetes, Terraform, and GitOps from the ground up.</p>
+          <div class="flex items-center gap-4 text-xs text-on-variant mb-4 border-t border-gray-100 pt-4">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span>60 Hours</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">science</span>30+ Labs</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">workspace_premium</span>Certificate</span>
+          </div>
+          <a href="course-catalog.html" class="card-cta block w-full text-center py-3 rounded-xl bg-surface-low text-primary font-bold text-sm transition-all">Learn More →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="text-center mt-8 md:hidden">
+      <a href="course-catalog.html" class="text-primary font-semibold text-sm hover:underline">View all 9 courses →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     LEARNING PROCESS
+═══════════════════════════════════════════════ -->
+<section class="py-20 bg-surface-low" aria-labelledby="process-heading">
+  <div class="max-w-[1280px] mx-auto px-8 reveal">
+    <div class="text-center mb-14">
+      <p class="text-sm font-bold text-primary uppercase tracking-widest mb-3">How It Works</p>
+      <h2 id="process-heading" class="text-3xl md:text-4xl font-extrabold text-on-surface">Your 7-Step Journey to Career Mastery</h2>
+      <p class="text-on-variant mt-3 max-w-xl mx-auto">A structured learning path designed to take you from concept to career-ready in the shortest possible time.</p>
+    </div>
+
+    <!-- Process steps -->
+    <div class="relative">
+      <!-- Connecting line desktop -->
+      <div class="hidden lg:block absolute top-7 left-[7%] right-[7%] h-0.5" style="background:linear-gradient(90deg,#00236f,#006a61,#00236f);"></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-5">
+        <div class="process-step">
+          <div class="step-circle bg-primary text-white relative z-10">1</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Enroll</div>
+            <div class="text-xs text-on-variant mt-1">Choose your course track</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle bg-secondary text-white relative z-10">2</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Free Demo</div>
+            <div class="text-xs text-on-variant mt-1">Attend a live session first</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle bg-primary text-white relative z-10">3</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Theory</div>
+            <div class="text-xs text-on-variant mt-1">Core concepts & architecture</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle bg-secondary text-white relative z-10">4</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Practicals</div>
+            <div class="text-xs text-on-variant mt-1">Hands-on lab demos</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle bg-primary text-white relative z-10">5</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Live Projects</div>
+            <div class="text-xs text-on-variant mt-1">Real production scenarios</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle bg-secondary text-white relative z-10">6</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Q&A Sessions</div>
+            <div class="text-xs text-on-variant mt-1">Clear every doubt live</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle text-white relative z-10" style="background:linear-gradient(135deg,#FF9900,#e67e22);">7</div>
+          <div class="mt-4 text-center">
+            <div class="font-bold text-on-surface text-sm">Interview Prep</div>
+            <div class="text-xs text-on-variant mt-1">Mock tests + placement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achieve goal badge -->
+    <div class="flex justify-center mt-10">
+      <div class="inline-flex items-center gap-3 bg-white border border-primary/20 rounded-2xl px-8 py-4 shadow-lg">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary filled">emoji_events</span>
+        </div>
+        <span class="font-extrabold text-primary text-xl uppercase tracking-wide">Achieve Your Goal</span>
+        <div class="flex gap-0.5 ml-2">
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHY CHOOSE US
+═══════════════════════════════════════════════ -->
+<section class="py-20 bg-white" aria-labelledby="why-heading">
+  <div class="max-w-[1280px] mx-auto px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="text-sm font-bold text-primary uppercase tracking-widest mb-3">Why Thick Brain</p>
+      <h2 id="why-heading" class="text-3xl md:text-4xl font-extrabold text-on-surface">Why 10,000 engineers chose us</h2>
+      <p class="text-on-variant mt-3 max-w-2xl mx-auto">We've built the most practical cloud training program in Bengaluru — one where every session is taught by engineers who've shipped real production infrastructure.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+      <div class="feature-card">
+        <div class="feature-icon bg-primary/10">
+          <span class="material-symbols-outlined text-primary text-2xl">cast_for_education</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-on-surface text-lg mb-2">Expert Trainers with 10+ Years in Production</h3>
+          <p class="text-on-variant text-sm leading-relaxed">Every trainer has held senior cloud or DevOps engineering roles at top MNCs — not just certifications. They teach from war stories, not textbooks.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon bg-secondary/10">
+          <span class="material-symbols-outlined text-secondary text-2xl">description</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-on-surface text-lg mb-2">Interview Preparation & ATS-Optimized Resumes</h3>
+          <p class="text-on-variant text-sm leading-relaxed">We don't just teach you the skills — we help you communicate them. Resume writing workshops, mock technical interviews, and LinkedIn profile optimization included.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon bg-orange-100">
+          <span class="material-symbols-outlined text-orange-500 text-2xl">schedule</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-on-surface text-lg mb-2">Flexible Batches & Genuinely Affordable Fees</h3>
+          <p class="text-on-variant text-sm leading-relaxed">Weekend, weekday, morning, and evening batches available. EMI-friendly pricing and group discounts ensure no one misses out due to economic constraints.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon bg-purple-100">
+          <span class="material-symbols-outlined text-purple-600 text-2xl">support_agent</span>
+        </div>
+        <div>
+          <h3 class="font-bold text-on-surface text-lg mb-2">24/7 Technical Support & Live Document Access</h3>
+          <p class="text-on-variant text-sm leading-relaxed">Stuck at 2am on a lab? Our support channel has you covered. All course materials, vendor docs, and reference architectures are accessible throughout your learning journey.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════ -->
+<section class="py-20 bg-surface-low" aria-labelledby="testimonials-heading">
+  <div class="max-w-[1280px] mx-auto px-8">
+    <div class="text-center mb-14 reveal">
+      <p class="text-sm font-bold text-primary uppercase tracking-widest mb-3">Student Stories</p>
+      <h2 id="testimonials-heading" class="text-3xl md:text-4xl font-extrabold text-on-surface">Voices of Success</h2>
+      <p class="text-on-variant mt-3">How our graduates went from learning to leading cloud teams at top firms.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+
+      <div class="testimonial-card">
+        <div class="absolute top-6 right-6 text-5xl font-serif text-primary/10 leading-none">"</div>
+        <div class="flex gap-0.5 mb-4">
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+        </div>
+        <p class="text-on-surface italic mb-6 leading-relaxed text-sm">"The real-world lab scenarios at Thick Brain are unmatched. I went from zero Kubernetes knowledge to managing a 50-node production cluster — in just 3 months. The trainers don't just explain concepts; they show you the scars."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm flex-shrink-0">MC</div>
+          <div>
+            <div class="font-bold text-on-surface text-sm">Marcus Chen</div>
+            <div class="text-xs text-on-variant">SRE @ TechFlow Systems · Bengaluru</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="absolute top-6 right-6 text-5xl font-serif text-primary/10 leading-none">"</div>
+        <div class="flex gap-0.5 mb-4">
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 text-lg">star_half</span>
+        </div>
+        <p class="text-on-surface italic mb-6 leading-relaxed text-sm">"The Terraform curriculum is the best I've seen anywhere. Within my first week on the job, I automated our entire infrastructure deployment pipeline. My manager couldn't believe it was my first cloud role."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-secondary text-white flex items-center justify-center font-bold text-sm flex-shrink-0">SJ</div>
+          <div>
+            <div class="font-bold text-on-surface text-sm">Sarah Jenkins</div>
+            <div class="text-xs text-on-variant">Cloud Architect @ Global Solutions</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="absolute top-6 right-6 text-5xl font-serif text-primary/10 leading-none">"</div>
+        <div class="flex gap-0.5 mb-4">
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+          <span class="material-symbols-outlined text-yellow-400 filled text-lg">star</span>
+        </div>
+        <p class="text-on-surface italic mb-6 leading-relaxed text-sm">"I cleared AWS SAA-C03 on my first attempt. The mock exams at Thick Brain are harder than the real test. The lab on VPC peering finally made networking click for me after years of confusion."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full text-white flex items-center justify-center font-bold text-sm flex-shrink-0" style="background:#7c3aed;">AR</div>
+          <div>
+            <div class="font-bold text-on-surface text-sm">Arjun Reddy</div>
+            <div class="text-xs text-on-variant">AWS Solutions Architect @ HCL</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CTA SECTION
+═══════════════════════════════════════════════ -->
+<section class="cta-section py-20" aria-label="Enrollment call to action">
+  <div class="cta-dots"></div>
+  <div class="max-w-[1280px] mx-auto px-8 text-center relative z-10 reveal">
+
+    <!-- Floating badge -->
+    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-5 py-2 text-white/80 text-sm font-medium mb-8">
+      <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+      New batch starting soon — limited seats
+    </div>
+
+    <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-5 leading-tight">
+      Ready to build the skills<br/>that <span style="color:#FF9900;">tech companies pay for</span>?
+    </h2>
+    <p class="text-white/65 text-lg max-w-2xl mx-auto mb-10">
+      Join 10,000+ engineers who transformed their careers at Thick Brain Technology. Expert trainers, real labs, job-ready outcomes — all in Bengaluru's best cloud learning environment.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      <a href="portal.html" class="flex items-center gap-2 bg-[#FF9900] text-black font-bold px-10 py-4 rounded-xl hover:bg-[#FFB84D] transition-all shadow-2xl shadow-orange-500/30 active:scale-95 text-lg"><span class="material-symbols-outlined">rocket_launch</span>
+        Enroll Now
+        </a>
+      <a onclick="openModal('advisorModal');return false;" href="#" class="flex items-center gap-2 border border-white/30 text-white font-semibold px-10 py-4 rounded-xl hover:bg-white/10 transition-all text-lg">
+        <span class="material-symbols-outlined">support_agent</span>
+        Talk to an Advisor
+      </a>
+    </div>
+
+    <!-- Mini trust stats -->
+    <div class="flex flex-wrap justify-center gap-10">
+      <div class="flex items-center gap-2 text-white/60 text-sm">
+        <span class="material-symbols-outlined text-green-400 filled text-base">check_circle</span>
+        No prior cloud experience required
+      </div>
+      <div class="flex items-center gap-2 text-white/60 text-sm">
+        <span class="material-symbols-outlined text-green-400 filled text-base">check_circle</span>
+        Free demo class available
+      </div>
+      <div class="flex items-center gap-2 text-white/60 text-sm">
+        <span class="material-symbols-outlined text-green-400 filled text-base">check_circle</span>
+        EMI-friendly pricing
+      </div>
+      <div class="flex items-center gap-2 text-white/60 text-sm">
+        <span class="material-symbols-outlined text-green-400 filled text-base">check_circle</span>
+        Placement support included
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="bg-on-surface text-white/60" role="contentinfo">
+  <div class="max-w-[1280px] mx-auto px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+
+    <div class="md:col-span-2 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="white" fill-opacity="0.6"/><circle cx="10" cy="10" r="3" fill="white"/></svg>
+        </div>
+        <span class="text-white font-bold text-lg">Thick Brain Technology</span>
+      </div>
+      <p class="text-sm leading-relaxed max-w-sm">
+        Bengaluru's most hands-on cloud and DevOps training institute. We train engineers to build, operate, and scale real infrastructure — not just pass exams.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="LinkedIn">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors" aria-label="YouTube">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Navigation</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+        <li><a href="course-catalog.html" class="hover:text-white transition-colors">Course Catalog</a></li>
+        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+        <li><a href="student-portal.html" class="hover:text-white transition-colors">Student Portal</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Contact</h3>
+      <ul class="space-y-2.5 text-sm">
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm mt-0.5">location_on</span>Bengaluru, Karnataka, India</li>
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm mt-0.5">mail</span><a href="mailto:info@thickbraintechnology.com" class="hover:text-white transition-colors">info@thickbraintechnology.com</a></li>
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-sm mt-0.5">phone</span><a href="tel:+91XXXXXXXXXX" class="hover:text-white transition-colors">+91-XXXXXXXXXX</a></li>
+      </ul>
+      <div class="mt-5 space-y-2 text-xs">
+        <a href="#" class="block hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="block hover:text-white transition-colors">Terms of Service</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="border-t border-white/10 max-w-[1280px] mx-auto px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-2 text-xs">
+    <span>© 2024 Thick Brain Technology Institute. All rights reserved.</span>
+    <span>Cloud & DevOps Training · Bengaluru, India</span>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Counter animation ──
+  function animateCounter(el, target, duration = 2000) {
+    let start = 0;
+    const step = target / (duration / 16);
+    const update = () => {
+      start = Math.min(start + step, target);
+      el.textContent = Math.floor(start).toLocaleString('en-IN');
+      if (start < target) requestAnimationFrame(update);
+    };
+    update();
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = parseInt(entry.target.dataset.target);
+        animateCounter(entry.target, target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter[data-target]').forEach(el => counterObserver.observe(el));
+
+  // ── Sticky nav shadow on scroll ──
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    header.style.boxShadow = window.scrollY > 10
+      ? '0 2px 20px rgba(0,0,0,0.08)'
+      : '0 1px 3px rgba(0,0,0,0.04)';
+  });
+</script>
+
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SHARED MODALS — injected into every page
+     Free Demo + Talk to Advisor popups
+═══════════════════════════════════════════════════════ -->
+
+<!-- Backdrop -->
+<div id="modalBackdrop" onclick="closeAllModals()"
+  style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);"></div>
+
+<!-- MODAL 1: Free Demo -->
+<div id="demoModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+    <style>@keyframes modal-in{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}</style>
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#00236f,#006a61);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Book Your Free Demo Class</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Live 60-min session · No commitment · 100% free</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:10px;">
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Live trainer</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Q&amp;A included</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Instant confirmation</span>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="demoName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="demoPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="demoEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+        <div id="derr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course Interested In <span style="color:red">*</span></label>
+        <select id="demoCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="">-- Select a course --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes with EKS</option>
+          <option>Advanced Kubernetes with AKS</option>
+          <option>Advanced Kubernetes with GKE</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+        </select>
+        <div id="derr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select a course</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Preferred Demo Slot</label>
+        <select id="demoBatch" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Weekday Morning (9am – 11am)</option>
+          <option>Weekday Evening (7pm – 9pm)</option>
+          <option>Saturday (10am – 12pm)</option>
+          <option>Sunday (10am – 12pm)</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Anything specific to learn? <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="demoNote" rows="2" placeholder="e.g. I want to understand how Kubernetes works in real deployments..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+      </div>
+
+      <!-- ★ HIGHLIGHTED SUBMIT BUTTON ★ -->
+      <button id="demoBtnSubmit" onclick="submitDemoForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FF9900,#e67e22);color:#1a0a00;font-family:Sora,sans-serif;font-weight:800;font-size:15px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,153,0,0.45);transition:all 0.2s ease;position:relative;overflow:hidden;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 10px 32px rgba(255,153,0,0.58)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 6px 24px rgba(255,153,0,0.45)\'">
+        <span style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.22) 50%,transparent 65%);animation:shimmer-btn 2.2s ease-in-out infinite;pointer-events:none;"></span>
+        <style>@keyframes shimmer-btn{0%,100%{transform:translateX(-200%)}60%{transform:translateX(200%)}}</style>
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 600,\'GRAD\' 0,\'opsz\' 24;flex-shrink:0;">play_circle</span>
+        Book My Free Demo Class
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">Our team confirms your slot within 2 hours via WhatsApp.</p>
+    </div>
+
+    <!-- Success state -->
+    <div class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <span class="material-symbols-outlined" style="color:#065f46;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">check_circle</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Demo Booked! &#127881;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">Your free demo class request has been received. Our team will confirm your slot within <strong>2 hours</strong> via WhatsApp or call.</p>
+      <button onclick="closeAllModals()" style="background:#00236f;color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Talk to Advisor -->
+<div id="advisorModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#006a61,#00236f);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Talk to a Career Advisor</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Free 30-min consultation · No sales pressure · Expert guidance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" id="advisorFormBody" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="advName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="advPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="advEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+        <div id="aerr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course / Area of Interest <span style="color:red">*</span></label>
+        <select id="advCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option value="">-- Select your interest --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes (EKS / AKS / GKE)</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+          <option>Not sure — need guidance</option>
+        </select>
+        <div id="aerr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select an option</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Current Experience Level</label>
+        <select id="advExp" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Fresher / Student</option>
+          <option>1–2 years in IT</option>
+          <option>3–5 years in IT</option>
+          <option>5+ years, switching to cloud</option>
+          <option>Already in cloud, want to upskill</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Describe your goal <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="advDesc" rows="3" placeholder="e.g. I am a 2-year Java developer wanting to move into DevOps..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"></textarea>
+      </div>
+      <button id="advBtnSubmit" onclick="submitAdvisorForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,106,97,0.35);transition:all 0.2s ease;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 8px 28px rgba(0,106,97,0.45)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 4px 18px rgba(0,106,97,0.35)\'">
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        Request My Free Consultation
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">An advisor will reach out within 4 business hours.</p>
+    </div>
+
+    <!-- Success state -->
+    <div id="advisorSuccess" class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:linear-gradient(135deg,#006a61,#00236f);">
+        <span class="material-symbols-outlined" style="color:white;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Request Received! &#128077;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">A career advisor will contact you within <strong>4 business hours</strong>. They will walk you through the best course path for your goals.</p>
+      <button onclick="closeAllModals()" style="background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   EMAILJS CONFIG — replace these 3 values to activate emails
+   1. Sign up free: https://www.emailjs.com
+   2. Add Email Service (Gmail / Outlook)
+   3. Create template: template_demo_req
+      Variables: {{form_type}} {{student_name}} {{student_phone}}
+                 {{student_email}} {{course_name}} {{batch_slot}}
+                 {{notes}} {{submitted_at}}
+───────────────────────────────────────────────────────────── */
+var _EJSPK  = "YOUR_PUBLIC_KEY";
+var _EJSSVC = "YOUR_SERVICE_ID";
+var _EJSTPL = "template_demo_req";
+var _MGMT   = "management@thickbraintechnology.com";
+try { emailjs.init({ publicKey: _EJSPK }); } catch(e) {}
+
+/* ── OPEN / CLOSE ── */
+function openModal(id) {
+  var bd = document.getElementById("modalBackdrop");
+  var md = document.getElementById(id);
+  if (!bd || !md) return;
+  bd.style.display  = "block";
+  md.style.display  = "flex";
+  document.body.style.overflow = "hidden";
+  // Always reset to form view
+  var fb = md.querySelector(".modal-form-body");
+  var sc = md.querySelector(".modal-success");
+  if (fb) fb.style.display = "flex";
+  if (sc) sc.style.display = "none";
+  // Special case for advisor form body by ID
+  var afb = document.getElementById("advisorFormBody");
+  var asc = document.getElementById("advisorSuccess");
+  if (id === "advisorModal") {
+    if (afb) afb.style.display = "flex";
+    if (asc) asc.style.display = "none";
+  }
+}
+function closeAllModals() {
+  var bd = document.getElementById("modalBackdrop");
+  if (bd) bd.style.display = "none";
+  ["demoModal","advisorModal"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeAllModals(); });
+
+/* ── SPINNER ── */
+function _setBtnLoading(btn, on) {
+  if (!btn) return;
+  if (on) {
+    btn.dataset.orig = btn.innerHTML;
+    btn.disabled = true; btn.style.opacity = "0.72";
+    btn.innerHTML = "<span style=\'display:inline-flex;gap:8px;align-items:center;\'><svg width=\'18\' height=\'18\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><circle cx=\'12\' cy=\'12\' r=\'10\' opacity=\'0.25\'/><path d=\'M12 2a10 10 0 0 1 10 10\' stroke-linecap=\'round\'><animateTransform attributeName=\'transform\' type=\'rotate\' from=\'0 12 12\' to=\'360 12 12\' dur=\'0.7s\' repeatCount=\'indefinite\'/></path></svg>Sending\u2026</span>";
+  } else {
+    btn.disabled = false; btn.style.opacity = "";
+    if (btn.dataset.orig) btn.innerHTML = btn.dataset.orig;
+  }
+}
+
+/* ── TOAST ── */
+function _toast(msg, type) {
+  var bg = type==="error"?"#dc2626":type==="warn"?"#d97706":"#006a61";
+  var t  = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:24px;right:24px;z-index:99999;background:"+bg+";color:white;padding:13px 18px;border-radius:12px;font-family:Sora,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.2);transform:translateY(16px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);max-width:340px;";
+  var icon = type==="error"?"&#9888;":type==="warn"?"&#9888;":"&#10003;";
+  t.innerHTML = icon + " " + msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){ t.style.transform="translateY(0)"; t.style.opacity="1"; });
+  setTimeout(function(){ t.style.opacity="0"; setTimeout(function(){ t.remove(); }, 350); }, 4800);
+}
+
+/* ── FIELD VALIDATOR ── */
+function _chk(id, errId, testFn) {
+  var v = (document.getElementById(id)||{}).value || "";
+  var e = document.getElementById(errId);
+  var i = document.getElementById(id);
+  if (!testFn(v)) {
+    if(e) e.style.display="block";
+    if(i){ i.style.borderColor="#ef4444"; i.style.background="#fef2f2"; }
+    return false;
+  }
+  if(e) e.style.display="none";
+  if(i){ i.style.borderColor=""; i.style.background=""; }
+  return true;
+}
+
+/* ── FREE DEMO SUBMIT ── */
+function submitDemoForm() {
+  var ok = true;
+  ok = _chk("demoName",   "derr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("demoPhone",  "derr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("demoEmail",  "derr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("demoCourse", "derr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("demoBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Free Demo Class Request",
+    student_name:  (document.getElementById("demoName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("demoPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("demoEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("demoCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("demoBatch")||{value:""}).value,
+    notes:         ((document.getElementById("demoNote")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneDemo(){
+    _setBtnLoading(btn, false);
+    var fb=document.querySelector("#demoModal .modal-form-body");
+    var sc=document.querySelector("#demoModal .modal-success");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneDemo(); _toast("Demo request sent! We will confirm your slot shortly.", "success"); })
+      .catch(function(){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); });
+  } catch(e){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); }
+}
+
+/* ── ADVISOR SUBMIT ── */
+function submitAdvisorForm() {
+  var ok = true;
+  ok = _chk("advName",   "aerr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("advPhone",  "aerr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("advEmail",  "aerr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("advCourse", "aerr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("advBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Talk to Advisor Request",
+    student_name:  (document.getElementById("advName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("advPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("advEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("advCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("advExp")||{value:""}).value||"—",
+    notes:         ((document.getElementById("advDesc")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneAdv(){
+    _setBtnLoading(btn, false);
+    var fb=document.getElementById("advisorFormBody");
+    var sc=document.getElementById("advisorSuccess");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneAdv(); _toast("Advisor request sent! We will contact you within 4 hours.", "success"); })
+      .catch(function(){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); });
+  } catch(e){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); }
+}
+</script>'''
+
+</body>
+</html>

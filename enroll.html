@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- TBT-URL-MANAGER -->
+<script>
+(function(){
+  // Set this page's clean hash URL on load.
+  // Uses '/' as base so browser shows: domain/#fragment (no filename visible).
+  // Navigation works normally via href — each destination page sets its OWN hash.
+  // Refresh works because browser requests GET / → Apache serves index.html.
+  try{window.history.replaceState({},'','/#payment');}catch(e){}
+})();
+</script>
+<!-- /TBT-URL-MANAGER -->
+
+
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Enroll & Pay | Thick Brain Technology</title>
+<meta name="description" content="Enroll in your chosen cloud or DevOps course at Thick Brain Technology. Fill your details, select a course, and complete payment via UPI."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'Courier New', Courier, monospace; }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align:middle; }
+  .filled { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+
+  body { background: #f0f4ff; }
+
+  /* Step indicator */
+  .step-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    transition: all 0.3s ease;
+  }
+  .step-dot.done { background: #006a61; color: white; }
+  .step-dot.active { background: #00236f; color: white; box-shadow: 0 0 0 4px rgba(0,35,111,0.15); }
+  .step-dot.pending { background: #e2e8f0; color: #94a3b8; }
+  .step-line { flex: 1; height: 2px; }
+
+  /* Input styling */
+  .form-input {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+    background: white;
+  }
+  .form-input:focus { border-color: #00236f; box-shadow: 0 0 0 3px rgba(0,35,111,0.08); }
+  .form-input.error { border-color: #ef4444; background: #fef2f2; }
+  .form-label { font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; display: block; }
+
+  /* Course cards in step 2 */
+  .course-option {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: white;
+  }
+  .course-option:hover { border-color: #00236f; background: #f0f4ff; }
+  .course-option.selected { border-color: #00236f; background: #eff4ff; box-shadow: 0 0 0 3px rgba(0,35,111,0.08); }
+  .course-option input[type="radio"] { display: none; }
+
+  /* QR section */
+  .qr-container {
+    background: white;
+    border: 2px dashed #00236f;
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+  }
+
+  /* Transaction input */
+  .txn-input {
+    width: 100%;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 18px;
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    outline: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .txn-input:focus { border-color: #00236f; box-shadow: 0 0 0 4px rgba(0,35,111,0.1); }
+
+  /* Success screen */
+  .success-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, #006a61, #00936b);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 12px 40px rgba(0,106,97,0.35);
+    animation: pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes pop-in { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .step-section { display: none; }
+  .step-section.active { display: block; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ── EmailJS Setup Banner (visible only to admin/developer) ── -->
+<div id="emailSetupBanner" style="background:linear-gradient(135deg,#1e3a8a,#00236f);color:white;padding:14px 24px;font-family:Sora,sans-serif;font-size:13px;border-bottom:2px solid rgba(255,153,0,0.4);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+    <span style="font-size:18px;flex-shrink:0;">⚙️</span>
+    <div style="flex:1;min-width:260px;">
+      <strong style="color:#FF9900;display:block;margin-bottom:4px;">Admin: EmailJS Setup Required to activate email notifications</strong>
+      <span style="color:rgba(255,255,255,0.75);line-height:1.6;">
+        1. Sign up free at <a href="https://www.emailjs.com" target="_blank" style="color:#89f5e7;text-decoration:underline;">emailjs.com</a> &nbsp;·&nbsp;
+        2. Add Email Service (Gmail/Outlook) &nbsp;·&nbsp;
+        3. Create two templates: <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">template_demo_req</code> &amp; <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">template_enroll</code> &nbsp;·&nbsp;
+        4. Replace <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">YOUR_PUBLIC_KEY</code>, <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">YOUR_SERVICE_ID</code> &amp; <code style="background:rgba(255,255,255,0.1);padding:2px 6px;border-radius:4px;">MGMT_EMAIL</code> in all pages.
+      </span>
+    </div>
+    <button onclick="document.getElementById('emailSetupBanner').remove()" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-family:Sora,sans-serif;flex-shrink:0;">Dismiss</button>
+  </div>
+</div>
+
+<!-- Nav -->
+<header class="bg-white border-b border-gray-200 shadow-sm">
+  <div class="max-w-[1280px] mx-auto px-8 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-[#00236f] flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z" fill="white" fill-opacity="0.6"/><circle cx="10" cy="10" r="3" fill="white"/></svg>
+      </div>
+      <span class="font-bold text-[#00236f]">Thick Brain Technology</span>
+    </a>
+    <div class="flex items-center gap-2 text-sm text-gray-500">
+      <span class="material-symbols-outlined text-green-500 text-lg filled">lock</span>
+      Secure Enrollment
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-10">
+
+  <!-- Page Title -->
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-extrabold text-[#00236f]">Enroll in Your Course</h1>
+    <p class="text-gray-500 mt-2 text-sm">Complete your details, select a course, and pay securely via UPI.</p>
+  </div>
+
+  <!-- Step Indicator -->
+  <div class="flex items-center gap-0 mb-10 px-4" id="stepIndicator">
+    <div class="flex flex-col items-center gap-1">
+      <div class="step-dot active" id="dot1">1</div>
+      <span class="text-xs font-semibold text-[#00236f]">Your Details</span>
+    </div>
+    <div class="step-line bg-gray-200" id="line1"></div>
+    <div class="flex flex-col items-center gap-1">
+      <div class="step-dot pending" id="dot2">2</div>
+      <span class="text-xs font-medium text-gray-400" id="label2">Select Course</span>
+    </div>
+    <div class="step-line bg-gray-200" id="line2"></div>
+    <div class="flex flex-col items-center gap-1">
+      <div class="step-dot pending" id="dot3">3</div>
+      <span class="text-xs font-medium text-gray-400" id="label3">Pay via UPI</span>
+    </div>
+    <div class="step-line bg-gray-200" id="line3"></div>
+    <div class="flex flex-col items-center gap-1">
+      <div class="step-dot pending" id="dot4">✓</div>
+      <span class="text-xs font-medium text-gray-400" id="label4">Confirmed</span>
+    </div>
+  </div>
+
+  <!-- Card wrapper -->
+  <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+
+    <!-- ══ STEP 1: Student Details ══ -->
+    <div class="step-section active p-8 md:p-10" id="step1">
+      <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#00236f] filled">person</span>
+        Student Details
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label class="form-label" for="fullName">Full Name <span class="text-red-500">*</span></label>
+          <input class="form-input" type="text" id="fullName" placeholder="e.g. Rajesh Kumar" autocomplete="name"/>
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-fullName">Please enter your full name.</p>
+        </div>
+        <div>
+          <label class="form-label" for="email">Email Address <span class="text-red-500">*</span></label>
+          <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email"/>
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-email">Please enter a valid email.</p>
+        </div>
+        <div>
+          <label class="form-label" for="phone">Phone Number <span class="text-red-500">*</span></label>
+          <input class="form-input" type="tel" id="phone" placeholder="+91 98765 43210" autocomplete="tel"/>
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-phone">Please enter a valid 10-digit number.</p>
+        </div>
+        <div>
+          <label class="form-label" for="city">City <span class="text-red-500">*</span></label>
+          <input class="form-input" type="text" id="city" placeholder="e.g. Bengaluru" autocomplete="address-level2"/>
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-city">Please enter your city.</p>
+        </div>
+        <div>
+          <label class="form-label" for="qualification">Highest Qualification <span class="text-red-500">*</span></label>
+          <select class="form-input" id="qualification">
+            <option value="">-- Select --</option>
+            <option>10th / SSLC</option>
+            <option>12th / PUC</option>
+            <option>Diploma</option>
+            <option>B.E / B.Tech</option>
+            <option>M.E / M.Tech</option>
+            <option>BCA / MCA</option>
+            <option>B.Sc / M.Sc (CS / IT)</option>
+            <option>Other Graduate</option>
+          </select>
+          <p class="text-xs text-red-500 mt-1 hidden" id="err-qualification">Please select your qualification.</p>
+        </div>
+        <div>
+          <label class="form-label" for="experience">Work Experience</label>
+          <select class="form-input" id="experience">
+            <option value="">-- Select --</option>
+            <option>Fresher (0 years)</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3–5 years</option>
+            <option>5–10 years</option>
+            <option>10+ years</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="form-label" for="goal">What's your primary goal?</label>
+          <textarea class="form-input" id="goal" rows="3" placeholder="e.g. I want to get AWS certified and switch to a cloud role within 6 months..."></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end mt-8">
+        <button onclick="goToStep(2)" class="flex items-center gap-2 bg-[#00236f] text-white font-bold px-8 py-3.5 rounded-xl hover:bg-[#1e3a8a] transition-all shadow-lg active:scale-95">
+          Continue to Course Selection
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 2: Course Selection ══ -->
+    <div class="step-section p-8 md:p-10" id="step2">
+      <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#00236f] filled">school</span>
+        Choose Your Course
+      </h2>
+      <p class="text-gray-500 text-sm mb-6">Select the course you'd like to enroll in. You can switch batches after enrollment.</p>
+
+      <p class="text-xs text-red-500 mb-3 hidden" id="err-course">Please select a course to continue.</p>
+
+      <div class="space-y-3" id="courseList">
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'AWS Solution Architect Associate','₹12,499','Cloud')">
+          <input type="radio" name="course" value="AWS Solution Architect Associate"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(255,153,0,0.12);">
+            <svg viewBox="0 0 60 36" width="32" xmlns="http://www.w3.org/2000/svg"><g fill="#FF9900"><path d="M17 13l-2-4H9l-2 4H4l6-18h4l6 18h-3zm-5-11L9 10h6L12 2z"/><path d="M27 13l-4-12-4 12H16l6-18h4l6 18h-5z"/><path d="M35 10c0-1.5-1-2.5-3-3l-1-.2c-1-.2-1.5-.6-1.5-1.2 0-.8.6-1.2 1.6-1.2 1 0 2 .4 2.6 1.2l2.4-2a6 6 0 00-5-2.2c-3 0-5 1.6-5 4.2 0 1.6 1 2.7 3 3l1.3.2c1 .2 1.4.6 1.4 1.2 0 .8-.7 1.4-1.9 1.4-1.2 0-2.3-.5-3-1.5l-2.5 2c1.1 1.5 2.9 2.4 5.4 2.4 3.2 0 5.2-1.6 5.2-4.5z"/></g><path d="M49 28c-9 6-21 9-32 9C6 37 0 32 0 26c0 0 .1 1 1 1 11 7 25 10 39 7l9-6z" fill="#FF9900"/></svg>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">AWS Solution Architect Associate</div>
+            <div class="text-xs text-gray-500 mt-0.5">Cloud · SAA-C03 · 48h · 25+ Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹12,499</div>
+            <div class="text-xs text-gray-400 line-through">₹32,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Azure Administration Associate','₹12,499','Cloud')">
+          <input type="radio" name="course" value="Azure Administration Associate"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(0,120,212,0.1);">
+            <span class="material-symbols-outlined text-[#0078d4]">cloud</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Azure Administration Associate</div>
+            <div class="text-xs text-gray-500 mt-0.5">Cloud · AZ-104 · 40h · 20+ Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹12,499</div>
+            <div class="text-xs text-gray-400 line-through">₹29,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Core DevOps for Beginners','₹16,499','DevOps')">
+          <input type="radio" name="course" value="Core DevOps for Beginners"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(0,106,97,0.1);">
+            <span class="material-symbols-outlined text-[#006a61]">settings_suggest</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Core DevOps for Beginners</div>
+            <div class="text-xs text-gray-500 mt-0.5">DevOps · CI/CD · 60h · 30+ Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹16,499</div>
+            <div class="text-xs text-gray-400 line-through">₹39,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Advanced Kubernetes with EKS','₹20,499','Kubernetes')">
+          <input type="radio" name="course" value="Advanced Kubernetes with EKS"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(99,102,241,0.1);">
+            <span class="material-symbols-outlined text-indigo-600">hub</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Advanced Kubernetes with EKS</div>
+            <div class="text-xs text-gray-500 mt-0.5">Kubernetes · AWS EKS · 50h · 22 Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹20,499</div>
+            <div class="text-xs text-gray-400 line-through">₹49,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Advanced Kubernetes with AKS','₹20,499','Kubernetes')">
+          <input type="radio" name="course" value="Advanced Kubernetes with AKS"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(59,130,246,0.1);">
+            <span class="material-symbols-outlined text-blue-600">hub</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Advanced Kubernetes with AKS</div>
+            <div class="text-xs text-gray-500 mt-0.5">Kubernetes · Azure AKS · 48h · 20 Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹20,499</div>
+            <div class="text-xs text-gray-400 line-through">₹49,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Advanced Kubernetes with GKE','₹20,499','Kubernetes')">
+          <input type="radio" name="course" value="Advanced Kubernetes with GKE"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(66,133,244,0.1);">
+            <span class="material-symbols-outlined text-blue-500">hub</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Advanced Kubernetes with GKE</div>
+            <div class="text-xs text-gray-500 mt-0.5">Kubernetes · Google GKE · 48h · 20 Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹20,499</div>
+            <div class="text-xs text-gray-400 line-through">₹49,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Terraform Infrastructure as Code','₹18,799','IaC')">
+          <input type="radio" name="course" value="Terraform Infrastructure as Code"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(124,58,237,0.1);">
+            <span class="material-symbols-outlined text-purple-600">terminal</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Terraform Infrastructure as Code</div>
+            <div class="text-xs text-gray-500 mt-0.5">IaC · HashiCorp · 45h · 20 Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹18,799</div>
+            <div class="text-xs text-gray-400 line-through">₹44,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Ansible for IT Automation','₹14,799','Automation')">
+          <input type="radio" name="course" value="Ansible for IT Automation"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(204,0,0,0.1);">
+            <span class="material-symbols-outlined text-red-600">sync</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Ansible for IT Automation</div>
+            <div class="text-xs text-gray-500 mt-0.5">Automation · Red Hat · 40h · 18 Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹14,799</div>
+            <div class="text-xs text-gray-400 line-through">₹34,999</div>
+          </div>
+        </label>
+
+        <label class="course-option flex items-start gap-4" onclick="selectCourse(this,'Python for Automation & Cloud','₹10,499','Programming')">
+          <input type="radio" name="course" value="Python for Automation & Cloud"/>
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(48,105,152,0.1);">
+            <span class="text-2xl">🐍</span>
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900 text-sm">Python for Automation & Cloud</div>
+            <div class="text-xs text-gray-500 mt-0.5">Programming · Python3 · 35h · 15 Labs</div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <div class="font-extrabold text-[#00236f] text-base">₹10,499</div>
+            <div class="text-xs text-gray-400 line-through">₹24,999</div>
+          </div>
+        </label>
+
+      </div>
+
+      <!-- Batch preference -->
+      <div class="mt-6 p-5 bg-[#f0f4ff] rounded-2xl border border-[#00236f]/10">
+        <label class="form-label" for="batchPref">Preferred Batch Timing</label>
+        <select class="form-input" id="batchPref">
+          <option>Weekday Morning (9am – 11am)</option>
+          <option>Weekday Evening (7pm – 9pm)</option>
+          <option>Weekend Saturday (10am – 1pm)</option>
+          <option>Weekend Sunday (10am – 1pm)</option>
+          <option>Flexible / Online Self-paced</option>
+        </select>
+      </div>
+
+      <div class="flex justify-between mt-8">
+        <button onclick="goToStep(1)" class="flex items-center gap-2 border border-gray-300 text-gray-600 font-semibold px-6 py-3 rounded-xl hover:bg-gray-50 transition-all">
+          <span class="material-symbols-outlined">arrow_back</span> Back
+        </button>
+        <button onclick="goToStep(3)" class="flex items-center gap-2 bg-[#00236f] text-white font-bold px-8 py-3.5 rounded-xl hover:bg-[#1e3a8a] transition-all shadow-lg active:scale-95">
+          Proceed to Payment
+          <span class="material-symbols-outlined">payment</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 3: UPI Payment ══ -->
+    <div class="step-section p-8 md:p-10" id="step3">
+      <h2 class="text-xl font-bold text-gray-900 mb-2 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[#00236f] filled">payments</span>
+        Complete Payment via UPI
+      </h2>
+      <p class="text-gray-500 text-sm mb-6">Scan the QR code below using any UPI app. After successful payment, enter the last 6 digits of your transaction ID.</p>
+
+      <!-- Order summary -->
+      <div class="bg-[#f0f4ff] rounded-2xl p-5 mb-6 border border-[#00236f]/10">
+        <div class="text-xs font-bold text-[#00236f] uppercase tracking-widest mb-3">Order Summary</div>
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-sm text-gray-700 font-medium" id="summary-course">—</span>
+          <span class="font-extrabold text-[#00236f]" id="summary-price">—</span>
+        </div>
+        <div class="flex justify-between items-center text-xs text-gray-500 mb-1">
+          <span>Student Name</span>
+          <span id="summary-name">—</span>
+        </div>
+        <div class="flex justify-between items-center text-xs text-gray-500">
+          <span>Batch Preference</span>
+          <span id="summary-batch">—</span>
+        </div>
+        <div class="border-t border-[#00236f]/10 mt-3 pt-3 flex justify-between items-center">
+          <span class="text-sm font-bold text-gray-800">Total Amount</span>
+          <span class="text-xl font-extrabold text-[#00236f]" id="summary-total">—</span>
+        </div>
+      </div>
+
+      <!-- QR Code area -->
+      <div class="qr-container mb-6">
+        <div class="text-sm font-bold text-[#00236f] uppercase tracking-widest mb-4">Scan to Pay</div>
+
+        <!-- UPI QR Code SVG (generic, replace with actual UPI QR image) -->
+        <div class="inline-block p-3 bg-white rounded-2xl shadow-lg border border-gray-100 mb-4">
+          <!-- Placeholder QR — replace src with your actual UPI QR image -->
+          <svg viewBox="0 0 200 200" width="180" height="180" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <!-- QR border decoration -->
+            <rect width="200" height="200" fill="white"/>
+            <!-- Top-left finder -->
+            <rect x="10" y="10" width="56" height="56" rx="4" fill="#00236f"/>
+            <rect x="18" y="18" width="40" height="40" rx="2" fill="white"/>
+            <rect x="26" y="26" width="24" height="24" rx="2" fill="#00236f"/>
+            <!-- Top-right finder -->
+            <rect x="134" y="10" width="56" height="56" rx="4" fill="#00236f"/>
+            <rect x="142" y="18" width="40" height="40" rx="2" fill="white"/>
+            <rect x="150" y="26" width="24" height="24" rx="2" fill="#00236f"/>
+            <!-- Bottom-left finder -->
+            <rect x="10" y="134" width="56" height="56" rx="4" fill="#00236f"/>
+            <rect x="18" y="142" width="40" height="40" rx="2" fill="white"/>
+            <rect x="26" y="150" width="24" height="24" rx="2" fill="#00236f"/>
+            <!-- Data modules (decorative pattern) -->
+            <g fill="#00236f">
+              <rect x="76" y="10" width="8" height="8" rx="1"/><rect x="88" y="10" width="8" height="8" rx="1"/>
+              <rect x="100" y="10" width="8" height="8" rx="1"/><rect x="116" y="10" width="8" height="8" rx="1"/>
+              <rect x="76" y="22" width="8" height="8" rx="1"/><rect x="100" y="22" width="8" height="8" rx="1"/>
+              <rect x="88" y="34" width="8" height="8" rx="1"/><rect x="116" y="34" width="8" height="8" rx="1"/>
+              <rect x="76" y="46" width="8" height="8" rx="1"/><rect x="100" y="46" width="8" height="8" rx="1"/>
+              <rect x="88" y="58" width="8" height="8" rx="1"/><rect x="116" y="22" width="8" height="8" rx="1"/>
+              <rect x="10" y="76" width="8" height="8" rx="1"/><rect x="22" y="76" width="8" height="8" rx="1"/>
+              <rect x="46" y="76" width="8" height="8" rx="1"/><rect x="58" y="76" width="8" height="8" rx="1"/>
+              <rect x="76" y="76" width="8" height="8" rx="1"/><rect x="100" y="76" width="8" height="8" rx="1"/>
+              <rect x="116" y="76" width="8" height="8" rx="1"/><rect x="134" y="76" width="8" height="8" rx="1"/>
+              <rect x="150" y="76" width="8" height="8" rx="1"/><rect x="176" y="76" width="8" height="8" rx="1"/>
+              <rect x="10" y="88" width="8" height="8" rx="1"/><rect x="34" y="88" width="8" height="8" rx="1"/>
+              <rect x="58" y="88" width="8" height="8" rx="1"/><rect x="76" y="88" width="8" height="8" rx="1"/>
+              <rect x="100" y="88" width="8" height="8" rx="1"/><rect x="124" y="88" width="8" height="8" rx="1"/>
+              <rect x="148" y="88" width="8" height="8" rx="1"/><rect x="172" y="88" width="8" height="8" rx="1"/>
+              <rect x="22" y="100" width="8" height="8" rx="1"/><rect x="46" y="100" width="8" height="8" rx="1"/>
+              <rect x="76" y="100" width="8" height="8" rx="1"/><rect x="88" y="100" width="8" height="8" rx="1"/>
+              <rect x="112" y="100" width="8" height="8" rx="1"/><rect x="136" y="100" width="8" height="8" rx="1"/>
+              <rect x="160" y="100" width="8" height="8" rx="1"/><rect x="184" y="100" width="8" height="8" rx="1"/>
+              <rect x="10" y="112" width="8" height="8" rx="1"/><rect x="34" y="112" width="8" height="8" rx="1"/>
+              <rect x="58" y="112" width="8" height="8" rx="1"/><rect x="82" y="112" width="8" height="8" rx="1"/>
+              <rect x="106" y="112" width="8" height="8" rx="1"/><rect x="130" y="112" width="8" height="8" rx="1"/>
+              <rect x="154" y="112" width="8" height="8" rx="1"/><rect x="178" y="112" width="8" height="8" rx="1"/>
+              <rect x="76" y="124" width="8" height="8" rx="1"/><rect x="100" y="124" width="8" height="8" rx="1"/>
+              <rect x="124" y="124" width="8" height="8" rx="1"/><rect x="148" y="124" width="8" height="8" rx="1"/>
+              <rect x="172" y="124" width="8" height="8" rx="1"/><rect x="88" y="136" width="8" height="8" rx="1"/>
+              <rect x="112" y="136" width="8" height="8" rx="1"/><rect x="136" y="136" width="8" height="8" rx="1"/>
+              <rect x="160" y="136" width="8" height="8" rx="1"/><rect x="76" y="148" width="8" height="8" rx="1"/>
+              <rect x="100" y="148" width="8" height="8" rx="1"/><rect x="124" y="148" width="8" height="8" rx="1"/>
+              <rect x="148" y="148" width="8" height="8" rx="1"/><rect x="172" y="148" width="8" height="8" rx="1"/>
+              <rect x="88" y="160" width="8" height="8" rx="1"/><rect x="112" y="160" width="8" height="8" rx="1"/>
+              <rect x="136" y="160" width="8" height="8" rx="1"/><rect x="160" y="160" width="8" height="8" rx="1"/>
+              <rect x="76" y="172" width="8" height="8" rx="1"/><rect x="100" y="172" width="8" height="8" rx="1"/>
+              <rect x="124" y="172" width="8" height="8" rx="1"/><rect x="148" y="172" width="8" height="8" rx="1"/>
+              <rect x="172" y="172" width="8" height="8" rx="1"/><rect x="184" y="160" width="8" height="8" rx="1"/>
+              <rect x="184" y="148" width="8" height="8" rx="1"/><rect x="184" y="136" width="8" height="8" rx="1"/>
+            </g>
+            <!-- Center UPI logo hint -->
+            <rect x="84" y="84" width="32" height="32" rx="6" fill="white" stroke="#00236f" stroke-width="2"/>
+            <text x="100" y="106" text-anchor="middle" fill="#00236f" font-size="9" font-weight="800" font-family="Sora,sans-serif">UPI</text>
+          </svg>
+        </div>
+
+        <div class="space-y-1.5 text-sm text-gray-600">
+          <div class="flex items-center justify-center gap-2 font-bold text-gray-800">
+            <span class="material-symbols-outlined text-base text-[#00236f]">account_balance</span>
+            UPI ID: <span class="mono text-[#00236f] select-all" id="upiIdDisplay">thickbrain@upi</span>
+            <button onclick="copyUPI()" class="text-xs bg-[#f0f4ff] border border-[#00236f]/20 text-[#00236f] px-2 py-0.5 rounded-lg hover:bg-[#00236f]/10 transition-colors font-semibold">Copy</button>
+          </div>
+          <p class="text-xs text-gray-400 text-center">Pay via GPay · PhonePe · Paytm · BHIM · Any UPI App</p>
+        </div>
+      </div>
+
+      <!-- Transaction ID input -->
+      <div class="mb-6">
+        <label class="form-label text-center block text-base mb-3">
+          Enter Last 6 Digits of Transaction ID <span class="text-red-500">*</span>
+        </label>
+        <input class="txn-input" type="text" id="txnId" maxlength="6" placeholder="_ _ _ _ _ _"
+          oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)"
+          onkeyup="updateTxnDisplay(this)"/>
+        <p class="text-xs text-center text-gray-400 mt-2">Example: if Transaction ID is TXN2024ABC789, enter <strong class="mono text-[#00236f]">C789</strong> — last 6 chars</p>
+        <p class="text-xs text-red-500 mt-2 hidden text-center" id="err-txn">Please enter the 6-digit transaction ID.</p>
+      </div>
+
+      <!-- Screenshot upload note -->
+      <div class="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-2xl mb-6">
+        <span class="material-symbols-outlined text-amber-600 flex-shrink-0 mt-0.5">info</span>
+        <p class="text-sm text-amber-800">Please save a screenshot of your payment confirmation. Our team may request it during verification. Course access is activated within <strong>2 working hours</strong> of payment confirmation.</p>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <button onclick="goToStep(2)" class="flex items-center gap-2 border border-gray-300 text-gray-600 font-semibold px-6 py-3 rounded-xl hover:bg-gray-50 transition-all">
+          <span class="material-symbols-outlined">arrow_back</span> Back
+        </button>
+        <button onclick="submitEnrollment()" class="flex items-center gap-2 bg-[#006a61] text-white font-bold px-8 py-3.5 rounded-xl hover:bg-[#005049] transition-all shadow-lg active:scale-95">
+          <span class="material-symbols-outlined">check_circle</span>
+          Confirm Enrollment
+        </button>
+      </div>
+    </div>
+
+    <!-- ══ STEP 4: Success ══ -->
+    <div class="step-section p-8 md:p-10 text-center" id="step4">
+      <div class="success-icon">
+        <span class="material-symbols-outlined text-white text-4xl filled">check_circle</span>
+      </div>
+      <h2 class="text-2xl font-extrabold text-gray-900 mb-3">Enrollment Confirmed! 🎉</h2>
+      <p class="text-gray-500 mb-6 max-w-md mx-auto text-sm leading-relaxed">
+        Thank you, <strong id="confirm-name" class="text-gray-800">Student</strong>! Your enrollment for
+        <strong id="confirm-course" class="text-[#00236f]">Course</strong> has been received.
+        Our team will verify your payment and activate your course access within <strong>2 working hours</strong>.
+      </p>
+
+      <!-- Confirmation details box -->
+      <div class="bg-[#f0f4ff] rounded-2xl p-6 text-left max-w-sm mx-auto mb-6 border border-[#00236f]/10">
+        <div class="text-xs font-bold text-[#00236f] uppercase tracking-widest mb-4">Your Enrollment Details</div>
+        <div class="space-y-2.5 text-sm">
+          <div class="flex justify-between">
+            <span class="text-gray-500">Enrollment ID</span>
+            <span class="mono font-bold text-[#00236f]" id="confirm-eid">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Course</span>
+            <span class="font-semibold text-gray-800 text-right max-w-[180px]" id="confirm-course2">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Txn ID (last 6)</span>
+            <span class="mono font-bold text-gray-800" id="confirm-txn">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Amount Paid</span>
+            <span class="font-bold text-[#006a61]" id="confirm-amount">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">Status</span>
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded-full">Payment Verification Pending</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-sm text-gray-500 mb-6">A confirmation has been sent to <strong id="confirm-email" class="text-[#00236f]">—</strong></p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="index.html" class="flex items-center gap-2 bg-[#00236f] text-white font-bold px-6 py-3 rounded-xl hover:bg-[#1e3a8a] transition-all">
+          <span class="material-symbols-outlined">home</span> Back to Home
+        </a>
+        <a href="course-catalog.html" class="flex items-center gap-2 border border-[#00236f] text-[#00236f] font-semibold px-6 py-3 rounded-xl hover:bg-[#f0f4ff] transition-all">
+          <span class="material-symbols-outlined">school</span> Browse More Courses
+        </a>
+      </div>
+    </div>
+
+  </div><!-- end card wrapper -->
+
+  <!-- Trust badges -->
+  <div class="flex flex-wrap justify-center gap-6 mt-8 text-xs text-gray-400">
+    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-green-500 text-sm filled">lock</span>256-bit SSL Secured</span>
+    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-green-500 text-sm filled">verified_user</span>UPI Verified Payment</span>
+    <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-green-500 text-sm filled">support_agent</span>24/7 Support Available</span>
+  </div>
+
+</main>
+
+<script>
+  let selectedCourse = null;
+  let selectedPrice = null;
+
+  // ── Course selection ──
+  function selectCourse(label, name, price, category) {
+    document.querySelectorAll('.course-option').forEach(l => l.classList.remove('selected'));
+    label.classList.add('selected');
+    label.querySelector('input').checked = true;
+    selectedCourse = name;
+    selectedPrice = price;
+  }
+
+  // ── Pre-select course from URL param ──
+  window.onload = function() {
+    const params = new URLSearchParams(window.location.search);
+    const preselect = params.get('course');
+    if (preselect) {
+      document.querySelectorAll('.course-option').forEach(label => {
+        const input = label.querySelector('input');
+        if (input && input.value.toLowerCase().includes(preselect.toLowerCase())) {
+          const courseName = input.value;
+          const priceEl = label.querySelector('.font-extrabold');
+          const price = priceEl ? priceEl.textContent : '—';
+          selectCourse(label, courseName, price, '');
+        }
+      });
+    }
+  };
+
+  // ── Step navigation ──
+  function goToStep(n) {
+    if (n === 2 && !validateStep1()) return;
+    if (n === 3 && !validateStep2()) return;
+
+    // Hide all
+    document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+
+    // Update dots
+    ['dot1','dot2','dot3','dot4'].forEach((id, i) => {
+      const dot = document.getElementById(id);
+      dot.className = 'step-dot ' + (i + 1 < n ? 'done' : i + 1 === n ? 'active' : 'pending');
+      if (i + 1 < n) dot.textContent = '✓';
+      else dot.textContent = i + 1 === 4 ? '✓' : String(i + 1);
+    });
+
+    // Update line colors
+    ['line1','line2','line3'].forEach((id, i) => {
+      document.getElementById(id).style.background = i + 1 < n ? '#006a61' : '#e2e8f0';
+    });
+
+    // Update label colors
+    ['label2','label3','label4'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      el.className = 'text-xs font-' + (i + 2 <= n ? 'semibold text-[#00236f]' : 'medium text-gray-400');
+    });
+
+    // Populate step 3 summary
+    if (n === 3) {
+      document.getElementById('summary-course').textContent = selectedCourse || '—';
+      document.getElementById('summary-price').textContent = selectedPrice || '—';
+      document.getElementById('summary-name').textContent = document.getElementById('fullName').value;
+      document.getElementById('summary-batch').textContent = document.getElementById('batchPref').value;
+      document.getElementById('summary-total').textContent = selectedPrice || '—';
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Validation ──
+  function validateStep1() {
+    let ok = true;
+    const checks = [
+      { id: 'fullName', errId: 'err-fullName', test: v => v.trim().length >= 2 },
+      { id: 'email',    errId: 'err-email',    test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+      { id: 'phone',    errId: 'err-phone',    test: v => /[0-9]{10}/.test(v.replace(/\D/g,'')) },
+      { id: 'city',     errId: 'err-city',     test: v => v.trim().length >= 2 },
+      { id: 'qualification', errId: 'err-qualification', test: v => v !== '' },
+    ];
+    checks.forEach(({ id, errId, test }) => {
+      const val = document.getElementById(id).value;
+      const err = document.getElementById(errId);
+      const inp = document.getElementById(id);
+      if (!test(val)) {
+        err.classList.remove('hidden');
+        inp.classList.add('error');
+        ok = false;
+      } else {
+        err.classList.add('hidden');
+        inp.classList.remove('error');
+      }
+    });
+    return ok;
+  }
+
+  function validateStep2() {
+    const errEl = document.getElementById('err-course');
+    if (!selectedCourse) {
+      errEl.classList.remove('hidden');
+      return false;
+    }
+    errEl.classList.add('hidden');
+    return true;
+  }
+
+  // ── UPI Copy ──
+  function copyUPI() {
+    navigator.clipboard.writeText('thickbrain@upi').then(() => {
+      const btn = event.target;
+      btn.textContent = 'Copied!';
+      btn.style.background = '#d1fae5';
+      btn.style.color = '#065f46';
+      setTimeout(() => { btn.textContent = 'Copy'; btn.style.background = ''; btn.style.color = ''; }, 2000);
+    });
+  }
+
+  // ─────────────────────────────────────────────────────────────────
+  //  EMAILJS SETUP — same credentials as modals
+  //  Configure once, works on all pages.
+  // ─────────────────────────────────────────────────────────────────
+  const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
+  const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";
+  const EMAILJS_TMPL_ENROLL = "template_enroll";
+  const MGMT_EMAIL          = "management@thickbraintechnology.com";
+
+  (function(){ emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); })();
+
+  // ── Toast ──
+  function showToast(msg, type) {
+    const bg   = type === 'error' ? '#dc2626' : type === 'warn' ? '#d97706' : '#006a61';
+    const icon = type === 'error' ? 'error'   : type === 'warn' ? 'warning' : 'check_circle';
+    const t    = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:99999;background:'+bg+';color:white;padding:14px 20px;border-radius:14px;font-family:Sora,sans-serif;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.2);transform:translateY(20px);opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);max-width:360px;';
+    t.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;flex-shrink:0;">'+icon+'</span>'+msg;
+    document.body.appendChild(t);
+    requestAnimationFrame(() => { t.style.transform = 'translateY(0)'; t.style.opacity = '1'; });
+    setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(20px)'; setTimeout(()=>t.remove(),400); }, 5000);
+  }
+
+  // ── Button loading state ──
+  function setBtnLoading(btn, on) {
+    if (!btn) return;
+    if (on) {
+      btn.dataset.orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.style.opacity = '0.75';
+      btn.innerHTML = '<span style="display:inline-flex;gap:8px;align-items:center;justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.7s" repeatCount="indefinite"/></path></svg>Sending confirmation…</span>';
+    } else {
+      btn.disabled = false; btn.style.opacity = '';
+      if (btn.dataset.orig) btn.innerHTML = btn.dataset.orig;
+    }
+  }
+
+  // ── Submit enrollment + send email to management ──
+  function submitEnrollment() {
+    const txn   = document.getElementById('txnId').value.trim();
+    const errEl = document.getElementById('err-txn');
+    if (txn.length !== 6) {
+      errEl.classList.remove('hidden');
+      document.getElementById('txnId').focus();
+      return;
+    }
+    errEl.classList.add('hidden');
+
+    const confirmBtn = document.querySelector('#step3 button:last-of-type');
+    setBtnLoading(confirmBtn, true);
+
+    // Generate enrollment ID
+    const eid = 'TBT' + Date.now().toString().slice(-8).toUpperCase();
+
+    const studentName  = document.getElementById('fullName').value.trim();
+    const studentEmail = document.getElementById('email').value.trim();
+    const studentPhone = document.getElementById('phone').value.trim();
+    const batchPref    = document.getElementById('batchPref').value;
+    const goal         = document.getElementById('goal').value.trim() || '—';
+    const submittedAt  = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
+
+    // ── EmailJS: send enrollment notification to management ──
+    const params = {
+      to_email:      MGMT_EMAIL,
+      enrollment_id: eid,
+      student_name:  studentName,
+      student_email: studentEmail,
+      student_phone: studentPhone,
+      course_name:   selectedCourse,
+      amount:        selectedPrice,
+      txn_id:        txn.toUpperCase(),
+      batch_slot:    batchPref,
+      goal_notes:    goal,
+      submitted_at:  submittedAt,
+    };
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TMPL_ENROLL, params)
+      .then(() => {
+        setBtnLoading(confirmBtn, false);
+        showToast('✅ Enrollment confirmed! Management notified.', 'success');
+        _showSuccessStep(eid, txn, studentName, studentEmail);
+      })
+      .catch(err => {
+        console.error('EmailJS error:', err);
+        setBtnLoading(confirmBtn, false);
+        // Still proceed — don't block student on email failure
+        showToast('Enrollment saved! Our team will verify your payment shortly.', 'warn');
+        _showSuccessStep(eid, txn, studentName, studentEmail);
+      });
+  }
+
+  function _showSuccessStep(eid, txn, name, email) {
+    document.getElementById('confirm-name').textContent    = name;
+    document.getElementById('confirm-course').textContent  = selectedCourse;
+    document.getElementById('confirm-course2').textContent = selectedCourse;
+    document.getElementById('confirm-eid').textContent     = eid;
+    document.getElementById('confirm-txn').textContent     = txn.toUpperCase();
+    document.getElementById('confirm-amount').textContent  = selectedPrice;
+    document.getElementById('confirm-email').textContent   = email;
+    goToStep(4);
+  }
+
+  function updateTxnDisplay(input) {
+    if (input.value.length === 6) {
+      document.getElementById('err-txn').classList.add('hidden');
+    }
+  }
+</script>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</body>
+</html>

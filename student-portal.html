@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+<!-- TBT-URL-MANAGER -->
+<script>
+(function(){
+  // Set this page's clean hash URL on load.
+  // Uses '/' as base so browser shows: domain/#fragment (no filename visible).
+  // Navigation works normally via href — each destination page sets its OWN hash.
+  // Refresh works because browser requests GET / → Apache serves index.html.
+  try{window.history.replaceState({},'','/#dashboard');}catch(e){}
+})();
+</script>
+<!-- /TBT-URL-MANAGER -->
+
+
+
+
+
+
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mastery Portal | Thick Brain Technology</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #c5c5d3;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#00201d",
+                        "on-primary-container": "#90a8ff",
+                        "secondary": "#006a61",
+                        "surface-container": "#e5eeff",
+                        "inverse-primary": "#b6c4ff",
+                        "tertiary-fixed": "#ffdadc",
+                        "secondary-container": "#86f2e4",
+                        "outline": "#757682",
+                        "primary-fixed": "#dce1ff",
+                        "secondary-fixed": "#89f5e7",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "surface": "#f8f9ff",
+                        "tertiary": "#5b001a",
+                        "tertiary-container": "#7f112d",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#4059aa",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-surface": "#0b1c30",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-low": "#eff4ff",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-bright": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00164e",
+                        "on-tertiary-fixed": "#400010",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary-fixed-variant": "#891933",
+                        "on-secondary-container": "#006f66",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "primary": "#00236f",
+                        "outline-variant": "#c5c5d3",
+                        "tertiary-fixed-dim": "#ffb2b9",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ff8897",
+                        "on-primary-fixed-variant": "#264191",
+                        "primary-container": "#1e3a8a",
+                        "on-surface-variant": "#444651",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "margin-x": "32px",
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "stack-lg": "48px",
+                        "base": "8px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Space Grotesk"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "label-md": ["Space Grotesk"],
+                        "code-md": ["monospace"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "code-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar -->
+<nav class="hidden md:flex h-full w-64 fixed left-0 top-0 bg-surface-container border-r border-outline-variant flex-col py-stack-md z-50">
+    <div class="px-6 mb-10">
+        <h2 class="font-headline-md text-xl text-primary">Mastery Portal</h2>
+        <p class="font-label-md text-[12px] text-on-surface-variant opacity-70 uppercase tracking-widest">Technical Track</p>
+    </div>
+    <div class="flex-1 space-y-1">
+        <a class="flex items-center gap-4 px-6 py-3 bg-primary/10 text-primary border-r-4 border-primary transition-all duration-300" href="#">
+            <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+            <span class="font-label-md text-label-md">Overview</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-300" href="#">
+            <span class="material-symbols-outlined" data-icon="school">school</span>
+            <span class="font-label-md text-label-md">My Courses</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-300" href="#">
+            <span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+            <span class="font-label-md text-label-md">Assignments</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-300" href="#">
+            <span class="material-symbols-outlined" data-icon="verified">verified</span>
+            <span class="font-label-md text-label-md">Certifications</span>
+        </a>
+        <a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:bg-surface-variant/50 transition-all duration-300" href="#">
+            <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            <span class="font-label-md text-label-md">Settings</span>
+        </a>
+    </div>
+    <div class="px-6 mt-auto">
+        <button class="w-full py-3 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:opacity-90 transition-all shadow-md">
+            Upgrade Plan
+        </button>
+        <div class="mt-8 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+            </div>
+            <div>
+                <p class="font-label-md text-on-surface text-sm">Alex Chen</p>
+                <p class="font-label-md text-on-surface-variant text-[11px]">Senior Developer Track</p>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- TopNavBar (Updated Navigation) -->
+<header class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-outline-variant shadow-sm">
+    <div class="flex justify-between items-center h-20 px-margin max-w-container-max mx-auto md:ml-64 md:max-w-[calc(100%-16rem)]">
+        <div class="flex items-center gap-4">
+            <span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Thick Brain Technology</span>
+        </div>
+        <div class="hidden lg:flex items-center gap-8">
+            <nav class="flex items-center gap-6">
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="index.html">Home</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="course-catalog.html">Course Catalog</a>
+                <a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="about.html">About</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="openModal('demoModal')" class="hidden lg:flex items-center gap-1.5 border border-[#006a61] text-[#006a61] text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#006a61]/8 transition-all">
+              <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>
+              Free Demo
+            </button>
+            <button onclick="openModal('advisorModal')" class="hidden lg:flex items-center gap-1.5 border border-[#00236f] text-[#00236f] text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#00236f]/8 transition-all">
+              <span class="material-symbols-outlined text-base">support_agent</span>
+              Talk to Advisor
+            </button>
+            <a href="portal.html" class="hidden lg:flex items-center gap-2 bg-[#00236f] text-white text-sm font-bold px-5 py-2.5 rounded-xl hover:bg-[#1e3a8a] transition-all shadow-md">Enroll Now</a>
+            <div class="relative hidden sm:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+                <input class="bg-surface-container-low border border-outline-variant rounded-xl pl-10 pr-4 py-2 text-sm text-on-surface w-64 focus:ring-1 focus:ring-primary outline-none" placeholder="Search curriculum..." type="text"/>
+            </div>
+            <button class="p-2 text-on-surface-variant hover:text-primary relative">
+                <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-stack-lg px-margin md:ml-64 min-h-screen bg-surface">
+    <div class="max-w-container-max mx-auto space-y-gutter">
+        <!-- Hero Header -->
+        <div class="flex flex-col md:flex-row justify-between items-end gap-gutter mb-stack-md">
+            <div>
+                <h1 class="font-headline-lg text-display-lg text-on-surface mb-2">Welcome Back, Alex</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">You've completed 72% of your "Advanced Distributed Systems" certification. Keep the momentum going!</p>
+            </div>
+            <div class="flex gap-4">
+                <button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-label-md text-label-md hover:shadow-lg transition-all flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]" data-icon="play_circle">play_circle</span>
+                    Resume Learning
+                </button>
+            </div>
+        </div>
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-12 gap-gutter">
+            <!-- Main Column: Active Courses -->
+            <div class="col-span-12 lg:col-span-8 space-y-gutter">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-headline-md text-xl text-on-surface flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary" data-icon="auto_stories">auto_stories</span>
+                        My Active Courses
+                    </h3>
+                    <a class="text-primary font-label-md text-sm hover:underline" href="course-catalog.html">View All</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <!-- Course Card 1 -->
+                    <div class="glass-card rounded-xl overflow-hidden border border-outline-variant group cursor-pointer hover:border-primary transition-colors">
+                        <div class="relative h-40 w-full overflow-hidden">
+                            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="border-radius:50%;flex-shrink:0;"><circle cx="20" cy="20" r="20" fill="#00236f"/><text x="20" y="25" text-anchor="middle" font-family="Sora,-apple-system,sans-serif" font-size="13" font-weight="700" fill="white">RK</text></svg>
+                            <div class="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+                            <span class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider">Advanced</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h4 class="font-headline-md text-lg text-on-surface leading-tight">Distributed Systems Architecture</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs text-on-surface-variant font-label-md">
+                                    <span>Progress: 72%</span>
+                                    <span>12/18 Lessons</span>
+                                </div>
+                                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary w-[72%]"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 rounded-full border border-white bg-surface-container-high flex items-center justify-center text-[10px] text-primary">MJ</div>
+                                    <div class="w-6 h-6 rounded-full border border-white bg-surface-container-high flex items-center justify-center text-[10px] text-primary">RK</div>
+                                </div>
+                                <span class="text-on-surface-variant text-xs flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                    Next quiz: 2 days
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Course Card 2 -->
+                    <div class="glass-card rounded-xl overflow-hidden border border-outline-variant group cursor-pointer hover:border-primary transition-colors">
+                        <div class="relative h-40 w-full overflow-hidden">
+                            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" style="border-radius:50%;flex-shrink:0;"><circle cx="20" cy="20" r="20" fill="#006a61"/><text x="20" y="25" text-anchor="middle" font-family="Sora,-apple-system,sans-serif" font-size="13" font-weight="700" fill="white">AN</text></svg>
+                            <div class="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+                            <span class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider">Expert</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h4 class="font-headline-md text-lg text-on-surface leading-tight">Applied Cybersecurity &amp; Pentesting</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs text-on-surface-variant font-label-md">
+                                    <span>Progress: 24%</span>
+                                    <span>4/22 Lessons</span>
+                                </div>
+                                <div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+                                    <div class="h-full bg-secondary w-[24%]"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2">
+                                <div class="flex -space-x-2">
+                                    <div class="w-6 h-6 rounded-full border border-white bg-surface-container-high flex items-center justify-center text-[10px] text-primary">SC</div>
+                                </div>
+                                <span class="text-on-surface-variant text-xs flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                    Lab due: Tomorrow
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Assignments & Quizzes -->
+                <div class="space-y-gutter pt-8">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-headline-md text-xl text-on-surface flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary" data-icon="assignment_turned_in">assignment_turned_in</span>
+                            Assignments &amp; Quizzes
+                        </h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-white p-4 rounded-xl border border-outline-variant border-l-4 border-l-error flex items-center justify-between hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-error-container p-2 rounded-xl">
+                                    <span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-on-surface">Final Network Security Lab</p>
+                                    <p class="text-xs text-on-surface-variant">Course: Cybersecurity Fundamentals</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs font-bold text-error uppercase tracking-tighter">Overdue: 3 Hours</p>
+                                <button class="text-primary text-sm font-label-md hover:underline">Submit Now</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-outline-variant border-l-4 border-l-secondary flex items-center justify-between hover:shadow-md transition-shadow">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-secondary-container p-2 rounded-xl">
+                                    <span class="material-symbols-outlined text-secondary" data-icon="quiz">quiz</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-on-surface">Distributed Consensus Algorithms Quiz</p>
+                                    <p class="text-xs text-on-surface-variant">Course: Distributed Systems Architecture</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-on-surface-variant">Due: Nov 24, 11:59 PM</p>
+                                <button class="text-primary text-sm font-label-md hover:underline">Start Quiz</button>
+                            </div>
+                        </div>
+                        <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant border-l-4 border-l-outline flex items-center justify-between opacity-70">
+                            <div class="flex items-center gap-4">
+                                <div class="bg-surface-container-high p-2 rounded-xl">
+                                    <span class="material-symbols-outlined text-on-surface-variant" data-icon="check_circle">check_circle</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-md text-on-surface line-through">Microservices Logic Exercise</p>
+                                    <p class="text-xs text-on-surface-variant">Grade: 98/100</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-secondary font-bold">Graded</p>
+                                <button class="text-on-surface-variant text-sm font-label-md hover:underline">Review feedback</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Sidebar -->
+            <div class="col-span-12 lg:col-span-4 space-y-gutter">
+                <!-- Live Sessions -->
+                <div class="glass-card rounded-xl p-6 border border-outline-variant">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-headline-md text-lg text-on-surface">Live Sessions</h3>
+                        <span class="bg-error/10 text-error text-[10px] px-2 py-1 rounded-xl flex items-center gap-1 animate-pulse font-bold">
+                            <span class="w-1.5 h-1.5 bg-error rounded-full"></span> LIVE NOW
+                        </span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-primary/5 rounded-xl border border-primary/20 relative">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="font-label-md text-sm text-primary font-bold">Advanced Kubernetes Lab</p>
+                                <span class="text-[10px] text-on-surface-variant">In 15m</span>
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="person">person</span>
+                                <p class="text-xs text-on-surface-variant">Mentor: Dr. Julian Vance</p>
+                            </div>
+                            <button class="w-full py-2 bg-primary text-on-primary font-label-md text-xs rounded-xl uppercase tracking-wider hover:brightness-110 shadow-sm">Join Session</button>
+                        </div>
+                        <div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant">
+                            <div class="flex justify-between items-start mb-1">
+                                <p class="font-label-md text-sm text-on-surface font-bold">Career Q&amp;A: Enterprise Roles</p>
+                                <span class="text-[10px] text-on-surface-variant">Tomorrow</span>
+                            </div>
+                            <p class="text-xs text-on-surface-variant mb-3">2:00 PM - 3:00 PM EST</p>
+                            <button class="w-full py-2 border border-outline-variant text-on-surface font-label-md text-xs rounded-xl hover:bg-surface-container-high transition-colors">Set Reminder</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Certification Progress -->
+                <div class="glass-card rounded-xl p-6 border border-outline-variant">
+                    <h3 class="font-headline-md text-lg text-on-surface mb-6">Path to Mastery</h3>
+                    <div class="relative flex flex-col items-center">
+                        <div class="relative w-32 h-32 flex items-center justify-center">
+                            <svg class="w-full h-full -rotate-90">
+                                <circle class="text-surface-container-high" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+                                <circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="102" stroke-linecap="round" stroke-width="8"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="font-headline-md text-2xl text-primary">72%</span>
+                                <span class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Total</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 w-full space-y-3">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-on-surface-variant">Labs Completed</span>
+                                <span class="text-on-surface font-bold">42/60</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-on-surface-variant">Theory Exam</span>
+                                <span class="text-primary font-bold">Ready</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-on-surface-variant">Practical Portfolio</span>
+                                <span class="text-on-surface font-bold">In Progress</span>
+                            </div>
+                        </div>
+                        <button class="mt-6 w-full py-3 bg-surface-container-high text-on-surface font-label-md text-xs rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-surface-dim transition-all">
+                            <span class="material-symbols-outlined text-[16px]" data-icon="file_download">file_download</span>
+                            Download Transcript
+                        </button>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="grid grid-cols-2 gap-3">
+                    <a class="bg-white p-4 rounded-xl border border-outline-variant hover:border-primary transition-all group" href="#">
+                        <span class="material-symbols-outlined text-primary mb-2" data-icon="forum">forum</span>
+                        <p class="font-label-md text-xs text-on-surface font-bold">Community Forums</p>
+                    </a>
+                    <a class="bg-white p-4 rounded-xl border border-outline-variant hover:border-primary transition-all group" href="#">
+                        <span class="material-symbols-outlined text-primary mb-2" data-icon="support_agent">support_agent</span>
+                        <p class="font-label-md text-xs text-on-surface font-bold">Mentor Support</p>
+                    </a>
+                    <a class="bg-white p-4 rounded-xl border border-outline-variant hover:border-primary transition-all group" href="#">
+                        <span class="material-symbols-outlined text-primary mb-2" data-icon="terminal">terminal</span>
+                        <p class="font-label-md text-xs text-on-surface font-bold">Cloud Sandbox</p>
+                    </a>
+                    <a class="bg-white p-4 rounded-xl border border-outline-variant hover:border-primary transition-all group" href="#">
+                        <span class="material-symbols-outlined text-primary mb-2" data-icon="menu_book">menu_book</span>
+                        <p class="font-label-md text-xs text-on-surface font-bold">Doc Library</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="md:ml-64 bg-white border-t border-outline-variant">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin py-stack-lg max-w-container-max mx-auto">
+        <div class="md:col-span-1">
+            <h3 class="font-headline-md text-xl text-primary mb-4">Thick Brain</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant">Empowering Technical Mastery through high-fidelity engineering education.</p>
+        </div>
+        <div>
+            <p class="font-label-md text-sm text-primary mb-6 uppercase tracking-widest font-bold">Navigation</p>
+            <ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+                <li><a class="hover:text-primary transition-all" href="course-catalog.html">Course Catalog</a></li>
+                <li><a class="hover:text-primary transition-all" href="#">Faculty</a></li>
+                <li><a class="hover:text-primary transition-all" href="#">Careers</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="font-label-md text-sm text-primary mb-6 uppercase tracking-widest font-bold">Support</p>
+            <ul class="space-y-3 font-body-md text-body-md text-on-surface-variant">
+                <li><a class="hover:text-primary transition-all" href="#">Contact Support</a></li>
+                <li><a class="hover:text-primary transition-all" href="#">Privacy Policy</a></li>
+                <li><a class="hover:text-primary transition-all" href="#">Terms of Service</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="font-label-md text-sm text-primary mb-6 uppercase tracking-widest font-bold">Institute</p>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-4">© 2024 Thick Brain Technology Institute.</p>
+            <div class="flex gap-4">
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer" data-icon="brand_awareness">brand_awareness</span>
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer" data-icon="social_distance">social_distance</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SHARED MODALS — injected into every page
+     Free Demo + Talk to Advisor popups
+═══════════════════════════════════════════════════════ -->
+
+<!-- Backdrop -->
+<div id="modalBackdrop" onclick="closeAllModals()"
+  style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);"></div>
+
+<!-- MODAL 1: Free Demo -->
+<div id="demoModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+    <style>@keyframes modal-in{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}</style>
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#00236f,#006a61);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Book Your Free Demo Class</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Live 60-min session · No commitment · 100% free</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:10px;">
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Live trainer</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Q&amp;A included</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Instant confirmation</span>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="demoName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="demoPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="demoEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+        <div id="derr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course Interested In <span style="color:red">*</span></label>
+        <select id="demoCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="">-- Select a course --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes with EKS</option>
+          <option>Advanced Kubernetes with AKS</option>
+          <option>Advanced Kubernetes with GKE</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+        </select>
+        <div id="derr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select a course</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Preferred Demo Slot</label>
+        <select id="demoBatch" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Weekday Morning (9am – 11am)</option>
+          <option>Weekday Evening (7pm – 9pm)</option>
+          <option>Saturday (10am – 12pm)</option>
+          <option>Sunday (10am – 12pm)</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Anything specific to learn? <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="demoNote" rows="2" placeholder="e.g. I want to understand how Kubernetes works in real deployments..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+      </div>
+
+      <!-- ★ HIGHLIGHTED SUBMIT BUTTON ★ -->
+      <button id="demoBtnSubmit" onclick="submitDemoForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FF9900,#e67e22);color:#1a0a00;font-family:Sora,sans-serif;font-weight:800;font-size:15px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,153,0,0.45);transition:all 0.2s ease;position:relative;overflow:hidden;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 10px 32px rgba(255,153,0,0.58)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 6px 24px rgba(255,153,0,0.45)\'">
+        <span style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.22) 50%,transparent 65%);animation:shimmer-btn 2.2s ease-in-out infinite;pointer-events:none;"></span>
+        <style>@keyframes shimmer-btn{0%,100%{transform:translateX(-200%)}60%{transform:translateX(200%)}}</style>
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 600,\'GRAD\' 0,\'opsz\' 24;flex-shrink:0;">play_circle</span>
+        Book My Free Demo Class
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">Our team confirms your slot within 2 hours via WhatsApp.</p>
+    </div>
+
+    <!-- Success state -->
+    <div class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <span class="material-symbols-outlined" style="color:#065f46;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">check_circle</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Demo Booked! &#127881;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">Your free demo class request has been received. Our team will confirm your slot within <strong>2 hours</strong> via WhatsApp or call.</p>
+      <button onclick="closeAllModals()" style="background:#00236f;color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Talk to Advisor -->
+<div id="advisorModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#006a61,#00236f);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Talk to a Career Advisor</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Free 30-min consultation · No sales pressure · Expert guidance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" id="advisorFormBody" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="advName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="advPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="advEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+        <div id="aerr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course / Area of Interest <span style="color:red">*</span></label>
+        <select id="advCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option value="">-- Select your interest --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes (EKS / AKS / GKE)</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+          <option>Not sure — need guidance</option>
+        </select>
+        <div id="aerr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select an option</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Current Experience Level</label>
+        <select id="advExp" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Fresher / Student</option>
+          <option>1–2 years in IT</option>
+          <option>3–5 years in IT</option>
+          <option>5+ years, switching to cloud</option>
+          <option>Already in cloud, want to upskill</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Describe your goal <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="advDesc" rows="3" placeholder="e.g. I am a 2-year Java developer wanting to move into DevOps..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"></textarea>
+      </div>
+      <button id="advBtnSubmit" onclick="submitAdvisorForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,106,97,0.35);transition:all 0.2s ease;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 8px 28px rgba(0,106,97,0.45)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 4px 18px rgba(0,106,97,0.35)\'">
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        Request My Free Consultation
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">An advisor will reach out within 4 business hours.</p>
+    </div>
+
+    <!-- Success state -->
+    <div id="advisorSuccess" class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:linear-gradient(135deg,#006a61,#00236f);">
+        <span class="material-symbols-outlined" style="color:white;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Request Received! &#128077;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">A career advisor will contact you within <strong>4 business hours</strong>. They will walk you through the best course path for your goals.</p>
+      <button onclick="closeAllModals()" style="background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   EMAILJS CONFIG — replace these 3 values to activate emails
+   1. Sign up free: https://www.emailjs.com
+   2. Add Email Service (Gmail / Outlook)
+   3. Create template: template_demo_req
+      Variables: {{form_type}} {{student_name}} {{student_phone}}
+                 {{student_email}} {{course_name}} {{batch_slot}}
+                 {{notes}} {{submitted_at}}
+───────────────────────────────────────────────────────────── */
+var _EJSPK  = "YOUR_PUBLIC_KEY";
+var _EJSSVC = "YOUR_SERVICE_ID";
+var _EJSTPL = "template_demo_req";
+var _MGMT   = "management@thickbraintechnology.com";
+try { emailjs.init({ publicKey: _EJSPK }); } catch(e) {}
+
+/* ── OPEN / CLOSE ── */
+function openModal(id) {
+  var bd = document.getElementById("modalBackdrop");
+  var md = document.getElementById(id);
+  if (!bd || !md) return;
+  bd.style.display  = "block";
+  md.style.display  = "flex";
+  document.body.style.overflow = "hidden";
+  // Always reset to form view
+  var fb = md.querySelector(".modal-form-body");
+  var sc = md.querySelector(".modal-success");
+  if (fb) fb.style.display = "flex";
+  if (sc) sc.style.display = "none";
+  // Special case for advisor form body by ID
+  var afb = document.getElementById("advisorFormBody");
+  var asc = document.getElementById("advisorSuccess");
+  if (id === "advisorModal") {
+    if (afb) afb.style.display = "flex";
+    if (asc) asc.style.display = "none";
+  }
+}
+function closeAllModals() {
+  var bd = document.getElementById("modalBackdrop");
+  if (bd) bd.style.display = "none";
+  ["demoModal","advisorModal"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeAllModals(); });
+
+/* ── SPINNER ── */
+function _setBtnLoading(btn, on) {
+  if (!btn) return;
+  if (on) {
+    btn.dataset.orig = btn.innerHTML;
+    btn.disabled = true; btn.style.opacity = "0.72";
+    btn.innerHTML = "<span style=\'display:inline-flex;gap:8px;align-items:center;\'><svg width=\'18\' height=\'18\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><circle cx=\'12\' cy=\'12\' r=\'10\' opacity=\'0.25\'/><path d=\'M12 2a10 10 0 0 1 10 10\' stroke-linecap=\'round\'><animateTransform attributeName=\'transform\' type=\'rotate\' from=\'0 12 12\' to=\'360 12 12\' dur=\'0.7s\' repeatCount=\'indefinite\'/></path></svg>Sending\u2026</span>";
+  } else {
+    btn.disabled = false; btn.style.opacity = "";
+    if (btn.dataset.orig) btn.innerHTML = btn.dataset.orig;
+  }
+}
+
+/* ── TOAST ── */
+function _toast(msg, type) {
+  var bg = type==="error"?"#dc2626":type==="warn"?"#d97706":"#006a61";
+  var t  = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:24px;right:24px;z-index:99999;background:"+bg+";color:white;padding:13px 18px;border-radius:12px;font-family:Sora,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.2);transform:translateY(16px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);max-width:340px;";
+  var icon = type==="error"?"&#9888;":type==="warn"?"&#9888;":"&#10003;";
+  t.innerHTML = icon + " " + msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){ t.style.transform="translateY(0)"; t.style.opacity="1"; });
+  setTimeout(function(){ t.style.opacity="0"; setTimeout(function(){ t.remove(); }, 350); }, 4800);
+}
+
+/* ── FIELD VALIDATOR ── */
+function _chk(id, errId, testFn) {
+  var v = (document.getElementById(id)||{}).value || "";
+  var e = document.getElementById(errId);
+  var i = document.getElementById(id);
+  if (!testFn(v)) {
+    if(e) e.style.display="block";
+    if(i){ i.style.borderColor="#ef4444"; i.style.background="#fef2f2"; }
+    return false;
+  }
+  if(e) e.style.display="none";
+  if(i){ i.style.borderColor=""; i.style.background=""; }
+  return true;
+}
+
+/* ── FREE DEMO SUBMIT ── */
+function submitDemoForm() {
+  var ok = true;
+  ok = _chk("demoName",   "derr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("demoPhone",  "derr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("demoEmail",  "derr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("demoCourse", "derr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("demoBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Free Demo Class Request",
+    student_name:  (document.getElementById("demoName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("demoPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("demoEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("demoCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("demoBatch")||{value:""}).value,
+    notes:         ((document.getElementById("demoNote")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneDemo(){
+    _setBtnLoading(btn, false);
+    var fb=document.querySelector("#demoModal .modal-form-body");
+    var sc=document.querySelector("#demoModal .modal-success");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneDemo(); _toast("Demo request sent! We will confirm your slot shortly.", "success"); })
+      .catch(function(){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); });
+  } catch(e){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); }
+}
+
+/* ── ADVISOR SUBMIT ── */
+function submitAdvisorForm() {
+  var ok = true;
+  ok = _chk("advName",   "aerr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("advPhone",  "aerr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("advEmail",  "aerr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("advCourse", "aerr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("advBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Talk to Advisor Request",
+    student_name:  (document.getElementById("advName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("advPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("advEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("advCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("advExp")||{value:""}).value||"—",
+    notes:         ((document.getElementById("advDesc")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneAdv(){
+    _setBtnLoading(btn, false);
+    var fb=document.getElementById("advisorFormBody");
+    var sc=document.getElementById("advisorSuccess");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneAdv(); _toast("Advisor request sent! We will contact you within 4 hours.", "success"); })
+      .catch(function(){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); });
+  } catch(e){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); }
+}
+</script>'''
+
+</body>
+</html>

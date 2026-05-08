@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<!-- TBT-URL-MANAGER -->
+<script>
+(function(){
+  // Hash URL: hides filename, refresh works because browser requests GET /
+  // Apache serves index.html for GET / → 200 OK always
+  try{ window.history.replaceState({},'','/#aks-kubernetes'); }catch(e){}
+})();
+</script>
+<!-- /TBT-URL-MANAGER -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Advanced Kubernetes with AKS | Thick Brain Technology</title>
+<meta name="description" content="Master Azure AKS — cluster management, Azure AD integration, workload identity, KEDA, Dapr, and enterprise GitOps. Thick Brain Technology, Bengaluru."/>
+<meta name="keywords" content="Advanced Kubernetes with AKS, Kubernetes training Bengaluru, cloud certification India, Thick Brain Technology"/>
+<meta name="robots" content="index,follow"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  *{font-family:'Sora',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;box-sizing:border-box;}
+  .mono{font-family:'JetBrains Mono','Courier New',Courier,monospace;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;}
+  .filled{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+  body{background:#f8f9ff;color:#0f172a;}
+  .module-item .module-content{display:none;}
+  .module-item.open .module-content{display:block;}
+  .module-item.open .chevron{transform:rotate(180deg);}
+  .chevron{transition:transform 0.3s ease;}
+  .sticky-card{position:sticky;top:88px;}
+  .hover-lift{transition:all 0.25s ease;}
+  .hover-lift:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,35,111,0.12)!important;}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<header style="position:fixed;top:0;width:100%;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid #e2e8f0;box-shadow:0 1px 6px rgba(0,0,0,0.06);">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;height:80px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="index.html" style="font-size:18px;font-weight:800;color:#00236f;text-decoration:none;">Thick Brain Technology</a>
+    <nav style="display:flex;gap:32px;align-items:center;">
+      <a href="index.html" style="font-size:14px;font-weight:600;color:#64748b;text-decoration:none;">Home</a>
+      <a href="course-catalog.html" style="font-size:14px;font-weight:600;color:#00236f;border-bottom:2px solid #00236f;padding-bottom:2px;text-decoration:none;">Catalog</a>
+      <a href="about.html" style="font-size:14px;font-weight:600;color:#64748b;text-decoration:none;">About</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button onclick="openModal('demoModal')" style="display:inline-flex;align-items:center;gap:6px;border:2px solid #006a61;color:#006a61;background:none;font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:10px;cursor:pointer;">
+        <span class="material-symbols-outlined filled" style="font-size:16px;">play_circle</span>Free Demo
+      </button>
+      <button onclick="openModal('advisorModal')" style="display:inline-flex;align-items:center;gap:6px;border:2px solid #00236f;color:#00236f;background:none;font-family:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:10px;cursor:pointer;">
+        <span class="material-symbols-outlined" style="font-size:16px;">support_agent</span>Talk to Advisor
+      </button>
+      <a href="student-portal.html" style="font-size:13px;font-weight:600;color:#64748b;text-decoration:none;">Student Portal</a>
+      <a href="portal.html" style="background:#00236f;color:white;font-size:13px;font-weight:700;padding:10px 20px;border-radius:10px;text-decoration:none;">Enroll Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── BREADCRUMB ── -->
+<div style="padding-top:80px;background:white;border-bottom:1px solid #e2e8f0;">
+  <div style="max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:6px;font-size:13px;color:#64748b;">
+    <a href="index.html" style="color:#64748b;text-decoration:none;">Home</a>
+    <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+    <a href="course-catalog.html" style="color:#64748b;text-decoration:none;">Catalog</a>
+    <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+    <span style="color:#0078d4;font-weight:600;">Advanced Kubernetes with AKS</span>
+  </div>
+</div>
+
+<!-- ── DEMO BANNER ── -->
+<div style="background:linear-gradient(135deg,#f0f4ff,#e8f8f5);border-bottom:1px solid #c5c5d3;">
+  <div style="max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#475569;">
+      <span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">info</span>
+      Interested? <strong style="color:#00236f;">Book a free demo</strong> or <strong style="color:#006a61;">talk to an advisor</strong> before enrolling.
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button onclick="openModal('demoModal')" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#FF9900,#e67e22);color:#1a0a00;font-family:inherit;font-weight:700;font-size:13px;padding:8px 18px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(255,153,0,0.35);">
+        <span class="material-symbols-outlined filled" style="font-size:15px;">play_circle</span>Book Free Demo
+      </button>
+      <button onclick="openModal('advisorModal')" style="display:inline-flex;align-items:center;gap:6px;background:white;color:#00236f;font-family:inherit;font-weight:600;font-size:13px;padding:8px 18px;border-radius:10px;border:2px solid #00236f;cursor:pointer;">
+        <span class="material-symbols-outlined" style="font-size:15px;">support_agent</span>Talk to Advisor
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section style="background:linear-gradient(135deg,#1a1a2e 0%,#0078d4 50%,#005a9e 100%);padding:64px 0;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M25 0L50 25 25 50 0 25z'/%3E%3C/g%3E%3C/svg%3E");"></div>
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;position:relative;z-index:1;">
+    <div style="display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center;">
+
+      <!-- Left -->
+      <div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+          <span style="background:rgba(0,120,212,0.25);border:1px solid rgba(0,120,212,0.5);color:#0078d4;font-size:13px;font-weight:700;padding:5px 14px;border-radius:50px;">⭐ Azure AKS Engineer Track</span>
+          <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);font-size:12px;font-weight:500;padding:5px 14px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);">Advanced</span>
+        </div>
+        <h1 style="font-size:clamp(2rem,3.5vw,2.8rem);font-weight:800;color:white;line-height:1.1;margin:0 0 10px;">Advanced Kubernetes with AKS</h1>
+        <p style="font-size:15px;font-weight:600;color:rgba(255,255,255,0.55);margin:0 0 16px;">Azure Kubernetes Service</p>
+        <p style="font-size:16px;color:rgba(255,255,255,0.7);line-height:1.7;max-width:600px;margin:0 0 24px;">Azure AKS is Microsoft's managed Kubernetes service powering enterprise workloads at global scale. This course covers everything from cluster provisioning with Bicep and Terraform to Azure AD Workload Identity, KEDA event-driven autoscaling, Dapr microservice runtime, and full enterprise GitOps with Flux. Production-first, no shortcuts.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:rgba(255,255,255,0.65);margin-bottom:20px;">
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined filled" style="color:#0078d4;font-size:18px;">schedule</span>48 Hours</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined filled" style="color:#0078d4;font-size:18px;">science</span>20+ Labs</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined filled" style="color:#0078d4;font-size:18px;">workspace_premium</span>Certificate</span>
+          <span style="display:flex;align-items:center;gap:6px;"><span class="material-symbols-outlined filled" style="color:#0078d4;font-size:18px;">language</span>English</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div style="display:flex;gap:3px;"><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined" style="color:#FF9900;font-size:18px;">star_half</span></div>
+          <span style="color:white;font-weight:700;">4.8</span>
+          <span style="color:rgba(255,255,255,0.5);font-size:13px;">(740 reviews) · 5,300+ enrolled</span>
+        </div>
+        <div style="color:rgba(255,255,255,0.5);font-size:13px;display:flex;align-items:center;gap:6px;">
+          <span class="material-symbols-outlined" style="font-size:15px;">person</span>
+          By <strong style="color:rgba(255,255,255,0.85);">Dr. Priya Nair</strong> · Senior Azure Cloud Architect · 8× Microsoft Certified
+        </div>
+      </div>
+
+      <!-- Right: Badge card -->
+      <div style="background:linear-gradient(145deg,#0d1b3e,#0a2a28);border:2px solid rgba(0,120,212,0.35);border-radius:20px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 40px rgba(0,120,212,0.15);">
+        <div style="text-align:center;margin-bottom:20px;">
+          <div style="width:72px;height:72px;background:rgba(0,120,212,0.2);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;border:2px solid rgba(0,120,212,0.4);">
+            <span class="material-symbols-outlined filled" style="color:#0078d4;font-size:36px;">hub</span>
+          </div>
+          <div style="color:rgba(255,255,255,0.4);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Certification Track</div>
+          <div style="color:white;font-size:15px;font-weight:700;">Azure AKS Engineer Track</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+          <div style="text-align:center;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 6px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:22px;font-weight:800;color:#0078d4;">48h</div>
+            <div style="color:rgba(255,255,255,0.4);font-size:10px;margin-top:3px;">Content</div>
+          </div>
+          <div style="text-align:center;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 6px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:22px;font-weight:800;color:#0078d4;">20+</div>
+            <div style="color:rgba(255,255,255,0.4);font-size:10px;margin-top:3px;">Labs</div>
+          </div>
+          <div style="text-align:center;background:rgba(255,255,255,0.05);border-radius:12px;padding:12px 6px;border:1px solid rgba(255,255,255,0.08);">
+            <div style="font-size:22px;font-weight:800;color:#0078d4;">3</div>
+            <div style="color:rgba(255,255,255,0.4);font-size:10px;margin-top:3px;">Mocks</div>
+          </div>
+        </div>
+        <div style="color:rgba(255,255,255,0.35);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Services Covered</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;"><span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">AKS</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Azure AD</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Workload Identity</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">KEDA</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Dapr</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Flux v2</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Azure CNI</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">App Gateway Ingress</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">ACR</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Key Vault CSI</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Container Insights</span> <span style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);font-size:11px;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.12);">Prometheus</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT YOU'LL LEARN ── -->
+<section style="background:white;border-bottom:1px solid #f1f5f9;padding:40px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;">
+    <h2 style="font-size:20px;font-weight:700;color:#0f172a;margin:0 0 20px;">What you'll learn</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Provision AKS clusters using Azure CLI, Bicep, and Terraform</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Integrate Azure Active Directory with AKS for RBAC and authentication</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Implement Workload Identity for pod-level Azure resource access</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Configure KEDA for event-driven autoscaling with Azure Service Bus and Event Hubs</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Use Dapr for microservice communication, state management, and pub/sub</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Build GitOps pipelines with Flux v2 targeting AKS clusters</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Implement network policies with Azure CNI and Calico</span>
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;">
+        <span class="material-symbols-outlined" style="color:#006a61;font-size:18px;flex-shrink:0;margin-top:1px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>
+        <span style="font-size:13px;color:#475569;line-height:1.5;">Monitor AKS with Azure Monitor, Container Insights, and Prometheus</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT + SIDEBAR ── -->
+<section style="padding:48px 0;background:#f8f9ff;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start;">
+
+    <!-- Main content -->
+    <div>
+
+      <!-- Highlights -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px;">
+        <div class="hover-lift" style="background:white;border-radius:18px;padding:24px;text-align:center;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <div style="width:52px;height:52px;background:#0078d418;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+            <span class="material-symbols-outlined filled" style="color:#0078d4;font-size:28px;">science</span>
+          </div>
+          <div style="font-weight:700;color:#0f172a;margin-bottom:6px;">20+ Production Labs</div>
+          <div style="font-size:13px;color:#64748b;">Real clusters, sandboxed environments, zero billing risk.</div>
+        </div>
+        <div class="hover-lift" style="background:white;border-radius:18px;padding:24px;text-align:center;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <div style="width:52px;height:52px;background:#FF990018;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+            <span class="material-symbols-outlined filled" style="color:#FF9900;font-size:28px;">auto_awesome</span>
+          </div>
+          <div style="font-weight:700;color:#0f172a;margin-bottom:6px;">3 Mock Exams</div>
+          <div style="font-size:13px;color:#64748b;">Full-length practicals mapped to certification domains.</div>
+        </div>
+        <div class="hover-lift" style="background:white;border-radius:18px;padding:24px;text-align:center;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <div style="width:52px;height:52px;background:#006a6118;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+            <span class="material-symbols-outlined filled" style="color:#006a61;font-size:28px;">all_inclusive</span>
+          </div>
+          <div style="font-weight:700;color:#0f172a;margin-bottom:6px;">Lifetime Access</div>
+          <div style="font-size:13px;color:#64748b;">Content updated with every major platform release.</div>
+        </div>
+      </div>
+
+      <!-- Curriculum -->
+      <div style="margin-bottom:40px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0;">8 Modules · 48 Hours</h2>
+          <span style="font-size:13px;color:#94a3b8;">34 Lessons</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;" id="curriculum">
+        <div class="module-item open" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">01</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">AKS Architecture & Cluster Provisioning</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">4 lessons · 2h 20min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">AKS Control Plane, Node Pools & Availability Zones</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">40:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Cluster Provisioning with Azure CLI, Bicep & Terraform</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">50:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">System vs User Node Pools, Spot Pools & Virtual Nodes</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">30:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: Production AKS Cluster with Private API Server</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">20:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">02</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">Azure AD Integration & RBAC</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">5 lessons · 3h 00min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Azure AD Integration: Managed Identity & OIDC Issuer</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Workload Identity: Federated Credentials & Service Accounts</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">50:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">AKS RBAC: ClusterRoles, Bindings & Azure Role Assignments</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">40:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Just-in-Time Access & Privileged Identity Management for AKS</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">30:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: Workload Identity with Key Vault Secret Store CSI Driver</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">15:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">03</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">Networking: Azure CNI & Ingress</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">5 lessons · 3h 10min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Azure CNI vs Kubenet vs Overlay: Choosing the Right Model</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Application Gateway Ingress Controller (AGIC) Deep Dive</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">50:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Azure Load Balancer & Internal Ingress Patterns</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">40:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Network Policies with Calico & Azure Network Policy</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">35:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: AGIC with TLS Termination & WAF Policies</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">20:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">04</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">Event-Driven Autoscaling with KEDA</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">4 lessons · 2h 30min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">KEDA Architecture: ScaledObjects, Triggers & Scalers</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Azure Service Bus & Event Hubs Scalers in Production</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">50:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">KEDA + HPA: Combining Metric-Based and Event-Driven Scaling</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">35:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: Queue-Driven Worker Autoscaling with KEDA</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">20:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">05</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">Dapr: Microservice Runtime on AKS</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">4 lessons · 2h 20min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Dapr Architecture: Sidecars, Components & Building Blocks</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">State Management, Pub/Sub & Service Invocation with Dapr</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Dapr Secrets & Bindings with Azure Key Vault</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">30:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: Microservice App with Dapr State + Pub/Sub on AKS</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">20:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">06</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">GitOps with Flux v2</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">4 lessons · 2h 20min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Flux v2: GitRepository, Kustomization & Helm Controllers</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Multi-Tenancy with Flux: Teams, Namespaces & Isolation</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">40:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Image Automation: Auto-Update on New Container Registry Push</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">30:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: Full GitOps Pipeline: Azure DevOps → ACR → AKS via Flux</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">25:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">07</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">Monitoring & Security</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">4 lessons · 2h 20min</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Azure Monitor Container Insights: Dashboards & Alerts</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">40:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Prometheus + Grafana on AKS with Azure Managed Prometheus</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">45:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#64748b;font-size:16px;">article</span>
+                  <span style="font-size:13px;color:#475569;">Microsoft Defender for Containers: Threat Detection on AKS</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">30:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#006a61;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">science</span>
+                  <span style="font-size:13px;color:#475569;">Lab: End-to-End Observability Stack on AKS</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">25:00</span>
+              </div>
+          </div>
+        </div>
+        <div class="module-item" style="background:white;border-radius:14px;border:1px solid #e2e8f0;overflow:hidden;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <button onclick="toggleModule(this)" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;text-align:left;background:none;border:none;cursor:pointer;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:13px;font-weight:700;color:#0078d4;background:#0078d418;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;">08</span>
+              <div>
+                <div style="font-weight:600;color:#0f172a;">Exam Prep & Scenario Reviews</div>
+                <div style="font-size:12px;color:#94a3b8;margin-top:2px;">3 Mock Exams · Architecture Reviews</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined chevron" style="color:#94a3b8;">expand_more</span>
+          </button>
+          <div class="module-content" style="padding:0 20px 16px;border-top:1px solid #f1f5f9;border-left:3px solid #0078d433;margin-left:20px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#0078d4;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">quiz</span>
+                  <span style="font-size:13px;color:#475569;">Mock Exam 1: Cluster & Networking (55 questions)</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">75:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#0078d4;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">quiz</span>
+                  <span style="font-size:13px;color:#475569;">Mock Exam 2: Identity, Security & Scaling (55 questions)</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">75:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#0078d4;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">quiz</span>
+                  <span style="font-size:13px;color:#475569;">Mock Exam 3: Full Enterprise Scenario Simulation</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">75:00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="material-symbols-outlined" style="color:#0078d4;font-size:16px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">auto_awesome</span>
+                  <span style="font-size:13px;color:#475569;">Architecture Pattern Reviews & Anti-Pattern Analysis</span>
+                </div>
+                <span style="font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;font-weight:600;color:#0078d4;background:#0078d418;padding:3px 8px;border-radius:6px;">60:00</span>
+              </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Instructor -->
+      <div style="margin-bottom:40px;">
+        <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 20px;">Your Instructor</h2>
+        <div style="background:white;border-radius:20px;padding:28px;border:1px solid #f1f5f9;box-shadow:0 4px 16px rgba(0,35,111,0.06);display:flex;gap:24px;align-items:flex-start;">
+          <div style="width:88px;height:88px;border-radius:18px;background:#0078d4;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;flex-shrink:0;">PN</div>
+          <div>
+            <div style="font-size:18px;font-weight:800;color:#0f172a;margin-bottom:4px;">Dr. Priya Nair</div>
+            <div style="font-size:14px;font-weight:600;color:#0078d4;margin-bottom:12px;">Senior Azure Cloud Architect · 8× Microsoft Certified</div>
+            <p style="font-size:14px;color:#475569;line-height:1.7;margin:0;">Dr. Priya Nair has architected AKS workloads for enterprise clients across banking and e-commerce. She specialises in Azure AD Workload Identity, KEDA-driven autoscaling, and hybrid Kubernetes deployments. Her production-grade labs mirror real-world enterprise patterns she has implemented at scale.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Requirements -->
+      <div style="margin-bottom:40px;">
+        <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0 0 16px;">Requirements</h2>
+        <div style="background:white;border-radius:18px;padding:24px;border:1px solid #f1f5f9;box-shadow:0 2px 8px rgba(0,35,111,0.05);">
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;"><span class="material-symbols-outlined" style="color:#0078d4;font-size:18px;">arrow_right</span><span style="font-size:14px;color:#475569;">Solid understanding of Kubernetes fundamentals (Pods, Deployments, Services)</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;"><span class="material-symbols-outlined" style="color:#0078d4;font-size:18px;">arrow_right</span><span style="font-size:14px;color:#475569;">Basic experience with the target cloud platform (AWS/Azure/GCP)</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;"><span class="material-symbols-outlined" style="color:#0078d4;font-size:18px;">arrow_right</span><span style="font-size:14px;color:#475569;">Linux command line comfort and basic networking knowledge (TCP/IP, DNS)</span></div>
+          <div style="display:flex;align-items:flex-start;gap:10px;"><span class="material-symbols-outlined" style="color:#0078d4;font-size:18px;">arrow_right</span><span style="font-size:14px;color:#475569;">All labs run in provided sandboxed environments — no cloud account billing</span></div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+          <h2 style="font-size:22px;font-weight:700;color:#0f172a;margin:0;">Student Reviews</h2>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:24px;font-weight:800;color:#0078d4;">4.8</span>
+            <div style="display:flex;gap:2px;"><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined" style="color:#FF9900;font-size:18px;">star_half</span></div>
+            <span style="font-size:13px;color:#94a3b8;">(740 reviews)</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+        <div style="background:white;border-radius:18px;padding:24px;border:1px solid #f1f5f9;box-shadow:0 4px 16px rgba(0,35,111,0.06);position:relative;">
+          <div style="font-size:48px;font-weight:900;color:#f1f5f9;position:absolute;top:12px;right:16px;line-height:1;">"</div>
+          <div style="display:flex;gap:2px;margin-bottom:14px;"><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span></div>
+          <p style="color:#475569;font-style:italic;font-size:14px;line-height:1.7;margin:0 0 18px;">"The Workload Identity module is the most complete explanation of Azure pod-level identity I have ever seen. Replaced our legacy pod identity setup the day after completing this module."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:#0078d4;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">SK</div>
+            <div style="font-weight:700;color:#0f172a;font-size:14px;">Sanjay K.</div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:18px;padding:24px;border:1px solid #f1f5f9;box-shadow:0 4px 16px rgba(0,35,111,0.06);position:relative;">
+          <div style="font-size:48px;font-weight:900;color:#f1f5f9;position:absolute;top:12px;right:16px;line-height:1;">"</div>
+          <div style="display:flex;gap:2px;margin-bottom:14px;"><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span></div>
+          <p style="color:#475569;font-style:italic;font-size:14px;line-height:1.7;margin:0 0 18px;">"KEDA with Event Hubs was exactly what our team needed. The lab scales a real worker pool — not a toy demo. Dr. Nair explains the scaling math clearly."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:#006a61;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">DM</div>
+            <div style="font-weight:700;color:#0f172a;font-size:14px;">Deepa M.</div>
+          </div>
+        </div>
+        <div style="background:white;border-radius:18px;padding:24px;border:1px solid #f1f5f9;box-shadow:0 4px 16px rgba(0,35,111,0.06);position:relative;">
+          <div style="font-size:48px;font-weight:900;color:#f1f5f9;position:absolute;top:12px;right:16px;line-height:1;">"</div>
+          <div style="display:flex;gap:2px;margin-bottom:14px;"><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined filled" style="color:#FF9900;font-size:18px;">star</span><span class="material-symbols-outlined" style="color:#FF9900;font-size:18px;">star_half</span></div>
+          <p style="color:#475569;font-style:italic;font-size:14px;line-height:1.7;margin:0 0 18px;">"The Dapr module is unique content. No other Kubernetes course covers the Dapr sidecar model this deeply. Deployed our first Dapr-based service a week after completing it."</p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:50%;background:#7c3aed;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">VR</div>
+            <div style="font-weight:700;color:#0f172a;font-size:14px;">Vikram R.</div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sticky Sidebar -->
+    <div class="sticky-card">
+      <div style="background:white;border-radius:22px;border:2px solid rgba(0,120,212,0.3);box-shadow:0 16px 48px rgba(0,35,111,0.15);overflow:hidden;">
+        <!-- Price header -->
+        <div style="background:linear-gradient(135deg,#00236f,#1e3a8a);padding:24px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="color:rgba(255,255,255,0.45);font-size:14px;text-decoration:line-through;">₹49,999</span>
+            <span style="background:#FF9900;color:#000;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;">59% OFF</span>
+          </div>
+          <div style="font-size:40px;font-weight:800;color:white;margin-bottom:6px;">₹20,499</div>
+          <div style="color:rgba(255,255,255,0.5);font-size:12px;">Limited time · EMI available</div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:8px 12px;text-align:center;"><div id="c-h" style="font-size:18px;font-weight:700;color:white;">47</div><div style="font-size:10px;color:rgba(255,255,255,0.5);">hrs</div></div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:8px 12px;text-align:center;"><div id="c-m" style="font-size:18px;font-weight:700;color:white;">23</div><div style="font-size:10px;color:rgba(255,255,255,0.5);">min</div></div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:10px;padding:8px 12px;text-align:center;"><div id="c-s" style="font-size:18px;font-weight:700;color:white;">59</div><div style="font-size:10px;color:rgba(255,255,255,0.5);">sec</div></div>
+          </div>
+        </div>
+        <!-- Buttons -->
+        <div style="padding:20px;">
+          <a href="portal.html?course=aks" style="display:block;width:100%;text-align:center;background:#00236f;color:white;font-weight:800;font-size:16px;padding:16px;border-radius:14px;text-decoration:none;margin-bottom:10px;">Enroll Now</a>
+          <button onclick="openModal('demoModal')" style="width:100%;background:transparent;border:2px solid rgba(0,120,212,0.5);color:#0078d4;font-family:inherit;font-weight:600;font-size:13px;padding:12px;border-radius:12px;cursor:pointer;margin-bottom:16px;">Book Free Demo Class</button>
+          <!-- Includes list -->
+          <div style="border-top:1px solid #f1f5f9;padding-top:16px;">
+            <div style="font-weight:700;color:#0f172a;font-size:13px;margin-bottom:12px;">This course includes:</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#475569;">
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>48 hours on-demand content</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>20+ sandboxed production labs</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>3 full certification mock exams</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>Downloadable resources & notes</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>Certificate of completion</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>Lifetime access + free updates</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span class="material-symbols-outlined filled" style="color:#006a61;font-size:16px;">check_circle</span>Placement support access</div>
+            </div>
+          </div>
+          <!-- Guarantee -->
+          <div style="background:#f0f4ff;border-radius:14px;padding:14px;margin-top:14px;display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;">
+            <span class="material-symbols-outlined filled" style="color:#006a61;font-size:20px;flex-shrink:0;">verified_user</span>
+            <div>
+              <div style="font-weight:700;color:#0f172a;font-size:13px;">30-Day Money-Back Guarantee</div>
+              <div style="font-size:12px;color:#64748b;margin-top:2px;">Not satisfied? Full refund, no questions asked.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Also Enroll -->
+      <div style="background:white;border-radius:18px;border:1px solid #f1f5f9;box-shadow:0 4px 16px rgba(0,35,111,0.05);padding:20px;margin-top:16px;">
+        <div style="font-weight:700;color:#0f172a;font-size:14px;margin-bottom:12px;">Students also enroll</div>
+            <a href="azure-administration-associate.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:8px 0;">
+              <div style="width:40px;height:40px;border-radius:10px;background:#0078d418;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="material-symbols-outlined" style="color:#0078d4;font-size:20px;">cloud</span>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:600;color:#0f172a;">Azure Administration Associate</div>
+                <div style="font-size:12px;color:#94a3b8;">Cloud · ₹12,499</div>
+              </div>
+            </a>
+            <a href="terraform-infrastructure-as-code.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;padding:8px 0;">
+              <div style="width:40px;height:40px;border-radius:10px;background:#7c3aed18;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <span class="material-symbols-outlined" style="color:#7c3aed;font-size:20px;">terminal</span>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:600;color:#0f172a;">Terraform Infrastructure as Code</div>
+                <div style="font-size:12px;color:#94a3b8;">IaC · ₹18,799</div>
+              </div>
+            </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer style="background:#0b1c30;color:rgba(255,255,255,0.6);margin-top:0;">
+  <div style="max-width:1280px;margin:0 auto;padding:48px 32px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;">
+    <div>
+      <div style="color:white;font-size:18px;font-weight:700;margin-bottom:12px;">Thick Brain Technology</div>
+      <p style="font-size:13px;line-height:1.7;max-width:300px;">Empowering technical mastery through production-grade cloud and DevOps training. Bengaluru, India.</p>
+    </div>
+    <div>
+      <div style="color:white;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;">Navigation</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+        <a href="index.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Home</a>
+        <a href="course-catalog.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Course Catalog</a>
+        <a href="about.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">About Us</a>
+        <a href="student-portal.html" style="color:rgba(255,255,255,0.6);text-decoration:none;">Student Portal</a>
+      </div>
+    </div>
+    <div>
+      <div style="color:white;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px;">Legal</div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+        <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Terms of Service</a>
+        <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Contact Support</a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.1);max-width:1280px;margin:0 auto;padding:16px 32px;text-align:center;font-size:12px;">
+    © 2024 Thick Brain Technology Institute. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  // Module accordion
+  function toggleModule(btn) {
+    btn.closest('.module-item').classList.toggle('open');
+  }
+  // Countdown timer
+  var _s = 47*3600 + 23*60 + 59;
+  setInterval(function() {
+    _s = Math.max(0, _s-1);
+    var h=Math.floor(_s/3600), m=Math.floor((_s%3600)/60), s=_s%60;
+    var hEl=document.getElementById('c-h'), mEl=document.getElementById('c-m'), sEl=document.getElementById('c-s');
+    if(hEl) hEl.textContent=String(h).padStart(2,'0');
+    if(mEl) mEl.textContent=String(m).padStart(2,'0');
+    if(sEl) sEl.textContent=String(s).padStart(2,'0');
+  }, 1000);
+</script>
+
+<!-- ═══════════════════════════════════════════════════════
+     SHARED MODALS — injected into every page
+     Free Demo + Talk to Advisor popups
+═══════════════════════════════════════════════════════ -->
+
+<!-- Backdrop -->
+<div id="modalBackdrop" onclick="closeAllModals()"
+  style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.65);backdrop-filter:blur(4px);"></div>
+
+<!-- MODAL 1: Free Demo -->
+<div id="demoModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+    <style>@keyframes modal-in{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}</style>
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#00236f,#006a61);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">play_circle</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Book Your Free Demo Class</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Live 60-min session · No commitment · 100% free</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:10px;">
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Live trainer</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Q&amp;A included</span>
+        <span style="color:rgba(255,255,255,0.75);font-size:11px;display:flex;align-items:center;gap:5px;"><span class="material-symbols-outlined" style="font-size:14px;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">check_circle</span>Instant confirmation</span>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="demoName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="demoPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+          <div id="derr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="demoEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"/>
+        <div id="derr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course Interested In <span style="color:red">*</span></label>
+        <select id="demoCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="">-- Select a course --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes with EKS</option>
+          <option>Advanced Kubernetes with AKS</option>
+          <option>Advanced Kubernetes with GKE</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+        </select>
+        <div id="derr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select a course</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Preferred Demo Slot</label>
+        <select id="demoBatch" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Weekday Morning (9am – 11am)</option>
+          <option>Weekday Evening (7pm – 9pm)</option>
+          <option>Saturday (10am – 12pm)</option>
+          <option>Sunday (10am – 12pm)</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Anything specific to learn? <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="demoNote" rows="2" placeholder="e.g. I want to understand how Kubernetes works in real deployments..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor='#00236f'" onblur="this.style.borderColor='#e2e8f0'"></textarea>
+      </div>
+
+      <!-- ★ HIGHLIGHTED SUBMIT BUTTON ★ -->
+      <button id="demoBtnSubmit" onclick="submitDemoForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#FF9900,#e67e22);color:#1a0a00;font-family:Sora,sans-serif;font-weight:800;font-size:15px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 6px 24px rgba(255,153,0,0.45);transition:all 0.2s ease;position:relative;overflow:hidden;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 10px 32px rgba(255,153,0,0.58)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 6px 24px rgba(255,153,0,0.45)\'">
+        <span style="position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,0.22) 50%,transparent 65%);animation:shimmer-btn 2.2s ease-in-out infinite;pointer-events:none;"></span>
+        <style>@keyframes shimmer-btn{0%,100%{transform:translateX(-200%)}60%{transform:translateX(200%)}}</style>
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 600,\'GRAD\' 0,\'opsz\' 24;flex-shrink:0;">play_circle</span>
+        Book My Free Demo Class
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">Our team confirms your slot within 2 hours via WhatsApp.</p>
+    </div>
+
+    <!-- Success state -->
+    <div class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+        <span class="material-symbols-outlined" style="color:#065f46;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">check_circle</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Demo Booked! &#127881;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">Your free demo class request has been received. Our team will confirm your slot within <strong>2 hours</strong> via WhatsApp or call.</p>
+      <button onclick="closeAllModals()" style="background:#00236f;color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Talk to Advisor -->
+<div id="advisorModal" style="display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;overflow:hidden;animation:modal-in 0.3s cubic-bezier(0.34,1.56,0.64,1);">
+
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#006a61,#00236f);padding:24px 24px 20px;position:relative;">
+      <button onclick="closeAllModals()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.15);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;color:white;font-size:18px;display:flex;align-items:center;justify-content:center;line-height:1;">&times;</button>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div style="width:40px;height:40px;background:rgba(255,255,255,0.15);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="color:white;font-size:22px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        </div>
+        <div>
+          <div style="color:white;font-weight:800;font-size:17px;">Talk to a Career Advisor</div>
+          <div style="color:rgba(255,255,255,0.65);font-size:12px;margin-top:2px;">Free 30-min consultation · No sales pressure · Expert guidance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form body -->
+    <div class="modal-form-body" id="advisorFormBody" style="padding:24px;display:flex;flex-direction:column;gap:14px;max-height:65vh;overflow-y:auto;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Full Name <span style="color:red">*</span></label>
+          <input id="advName" type="text" placeholder="Your full name" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-name" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Required</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Phone <span style="color:red">*</span></label>
+          <input id="advPhone" type="tel" placeholder="+91 98765 43210" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+          <div id="aerr-phone" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid number required</div>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Email Address <span style="color:red">*</span></label>
+        <input id="advEmail" type="email" placeholder="you@example.com" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"/>
+        <div id="aerr-email" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Valid email required</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Course / Area of Interest <span style="color:red">*</span></label>
+        <select id="advCourse" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option value="">-- Select your interest --</option>
+          <option>AWS Solution Architect Associate</option>
+          <option>Azure Administration Associate</option>
+          <option>Core DevOps for Beginners</option>
+          <option>Advanced Kubernetes (EKS / AKS / GKE)</option>
+          <option>Terraform Infrastructure as Code</option>
+          <option>Ansible for IT Automation</option>
+          <option>Python for Automation &amp; Cloud</option>
+          <option>Not sure — need guidance</option>
+        </select>
+        <div id="aerr-course" style="display:none;color:#ef4444;font-size:11px;margin-top:4px;">Please select an option</div>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Current Experience Level</label>
+        <select id="advExp" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;background:white;box-sizing:border-box;">
+          <option>Fresher / Student</option>
+          <option>1–2 years in IT</option>
+          <option>3–5 years in IT</option>
+          <option>5+ years, switching to cloud</option>
+          <option>Already in cloud, want to upskill</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px;">Describe your goal <span style="color:#9ca3af;font-weight:400;">(optional)</span></label>
+        <textarea id="advDesc" rows="3" placeholder="e.g. I am a 2-year Java developer wanting to move into DevOps..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 13px;font-size:13px;font-family:Sora,sans-serif;outline:none;resize:none;box-sizing:border-box;" onfocus="this.style.borderColor=\'#006a61\'" onblur="this.style.borderColor=\'#e2e8f0\'"></textarea>
+      </div>
+      <button id="advBtnSubmit" onclick="submitAdvisorForm()" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:15px 24px;border-radius:13px;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(0,106,97,0.35);transition:all 0.2s ease;"
+        onmouseover="this.style.transform=\'translateY(-2px)\';this.style.boxShadow=\'0 8px 28px rgba(0,106,97,0.45)\'"
+        onmouseout="this.style.transform=\'translateY(0)\';this.style.boxShadow=\'0 4px 18px rgba(0,106,97,0.35)\'">
+        <span class="material-symbols-outlined" style="font-size:20px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+        Request My Free Consultation
+      </button>
+      <p style="text-align:center;font-size:11px;color:#9ca3af;margin-top:-4px;">An advisor will reach out within 4 business hours.</p>
+    </div>
+
+    <!-- Success state -->
+    <div id="advisorSuccess" class="modal-success" style="display:none;padding:40px 28px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;background:linear-gradient(135deg,#006a61,#00236f);">
+        <span class="material-symbols-outlined" style="color:white;font-size:32px;font-variation-settings:\'FILL\' 1,\'wght\' 400,\'GRAD\' 0,\'opsz\' 24;">support_agent</span>
+      </div>
+      <div style="font-weight:800;font-size:18px;color:#111827;margin-bottom:8px;">Request Received! &#128077;</div>
+      <p style="color:#6b7280;font-size:13px;line-height:1.6;margin-bottom:20px;">A career advisor will contact you within <strong>4 business hours</strong>. They will walk you through the best course path for your goals.</p>
+      <button onclick="closeAllModals()" style="background:linear-gradient(135deg,#006a61,#00236f);color:white;font-family:Sora,sans-serif;font-weight:700;font-size:14px;padding:12px 32px;border-radius:12px;border:none;cursor:pointer;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────
+   EMAILJS CONFIG — replace these 3 values to activate emails
+   1. Sign up free: https://www.emailjs.com
+   2. Add Email Service (Gmail / Outlook)
+   3. Create template: template_demo_req
+      Variables: {{form_type}} {{student_name}} {{student_phone}}
+                 {{student_email}} {{course_name}} {{batch_slot}}
+                 {{notes}} {{submitted_at}}
+───────────────────────────────────────────────────────────── */
+var _EJSPK  = "YOUR_PUBLIC_KEY";
+var _EJSSVC = "YOUR_SERVICE_ID";
+var _EJSTPL = "template_demo_req";
+var _MGMT   = "management@thickbraintechnology.com";
+try { emailjs.init({ publicKey: _EJSPK }); } catch(e) {}
+
+/* ── OPEN / CLOSE ── */
+function openModal(id) {
+  var bd = document.getElementById("modalBackdrop");
+  var md = document.getElementById(id);
+  if (!bd || !md) return;
+  bd.style.display  = "block";
+  md.style.display  = "flex";
+  document.body.style.overflow = "hidden";
+  // Always reset to form view
+  var fb = md.querySelector(".modal-form-body");
+  var sc = md.querySelector(".modal-success");
+  if (fb) fb.style.display = "flex";
+  if (sc) sc.style.display = "none";
+  // Special case for advisor form body by ID
+  var afb = document.getElementById("advisorFormBody");
+  var asc = document.getElementById("advisorSuccess");
+  if (id === "advisorModal") {
+    if (afb) afb.style.display = "flex";
+    if (asc) asc.style.display = "none";
+  }
+}
+function closeAllModals() {
+  var bd = document.getElementById("modalBackdrop");
+  if (bd) bd.style.display = "none";
+  ["demoModal","advisorModal"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeAllModals(); });
+
+/* ── SPINNER ── */
+function _setBtnLoading(btn, on) {
+  if (!btn) return;
+  if (on) {
+    btn.dataset.orig = btn.innerHTML;
+    btn.disabled = true; btn.style.opacity = "0.72";
+    btn.innerHTML = "<span style=\'display:inline-flex;gap:8px;align-items:center;\'><svg width=\'18\' height=\'18\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><circle cx=\'12\' cy=\'12\' r=\'10\' opacity=\'0.25\'/><path d=\'M12 2a10 10 0 0 1 10 10\' stroke-linecap=\'round\'><animateTransform attributeName=\'transform\' type=\'rotate\' from=\'0 12 12\' to=\'360 12 12\' dur=\'0.7s\' repeatCount=\'indefinite\'/></path></svg>Sending\u2026</span>";
+  } else {
+    btn.disabled = false; btn.style.opacity = "";
+    if (btn.dataset.orig) btn.innerHTML = btn.dataset.orig;
+  }
+}
+
+/* ── TOAST ── */
+function _toast(msg, type) {
+  var bg = type==="error"?"#dc2626":type==="warn"?"#d97706":"#006a61";
+  var t  = document.createElement("div");
+  t.style.cssText = "position:fixed;bottom:24px;right:24px;z-index:99999;background:"+bg+";color:white;padding:13px 18px;border-radius:12px;font-family:Sora,sans-serif;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.2);transform:translateY(16px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);max-width:340px;";
+  var icon = type==="error"?"&#9888;":type==="warn"?"&#9888;":"&#10003;";
+  t.innerHTML = icon + " " + msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(function(){ t.style.transform="translateY(0)"; t.style.opacity="1"; });
+  setTimeout(function(){ t.style.opacity="0"; setTimeout(function(){ t.remove(); }, 350); }, 4800);
+}
+
+/* ── FIELD VALIDATOR ── */
+function _chk(id, errId, testFn) {
+  var v = (document.getElementById(id)||{}).value || "";
+  var e = document.getElementById(errId);
+  var i = document.getElementById(id);
+  if (!testFn(v)) {
+    if(e) e.style.display="block";
+    if(i){ i.style.borderColor="#ef4444"; i.style.background="#fef2f2"; }
+    return false;
+  }
+  if(e) e.style.display="none";
+  if(i){ i.style.borderColor=""; i.style.background=""; }
+  return true;
+}
+
+/* ── FREE DEMO SUBMIT ── */
+function submitDemoForm() {
+  var ok = true;
+  ok = _chk("demoName",   "derr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("demoPhone",  "derr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("demoEmail",  "derr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("demoCourse", "derr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("demoBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Free Demo Class Request",
+    student_name:  (document.getElementById("demoName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("demoPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("demoEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("demoCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("demoBatch")||{value:""}).value,
+    notes:         ((document.getElementById("demoNote")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneDemo(){
+    _setBtnLoading(btn, false);
+    var fb=document.querySelector("#demoModal .modal-form-body");
+    var sc=document.querySelector("#demoModal .modal-success");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneDemo(); _toast("Demo request sent! We will confirm your slot shortly.", "success"); })
+      .catch(function(){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); });
+  } catch(e){ _doneDemo(); _toast("Request received! Our team will reach out soon.", "warn"); }
+}
+
+/* ── ADVISOR SUBMIT ── */
+function submitAdvisorForm() {
+  var ok = true;
+  ok = _chk("advName",   "aerr-name",   function(v){return v.trim().length>=2;})   && ok;
+  ok = _chk("advPhone",  "aerr-phone",  function(v){return /[0-9]{10}/.test(v.replace(/\\D/g,""));}) && ok;
+  ok = _chk("advEmail",  "aerr-email",  function(v){return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v);}) && ok;
+  ok = _chk("advCourse", "aerr-course", function(v){return v!=="";})             && ok;
+  if (!ok) return;
+  var btn = document.getElementById("advBtnSubmit");
+  _setBtnLoading(btn, true);
+  var p = {
+    to_email:      _MGMT,
+    form_type:     "Talk to Advisor Request",
+    student_name:  (document.getElementById("advName")||{value:""}).value.trim(),
+    student_phone: (document.getElementById("advPhone")||{value:""}).value.trim(),
+    student_email: (document.getElementById("advEmail")||{value:""}).value.trim(),
+    course_name:   (document.getElementById("advCourse")||{value:""}).value,
+    batch_slot:    (document.getElementById("advExp")||{value:""}).value||"—",
+    notes:         ((document.getElementById("advDesc")||{value:""}).value||"").trim()||"—",
+    submitted_at:  new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST"
+  };
+  function _doneAdv(){
+    _setBtnLoading(btn, false);
+    var fb=document.getElementById("advisorFormBody");
+    var sc=document.getElementById("advisorSuccess");
+    if(fb) fb.style.display="none";
+    if(sc) sc.style.display="block";
+  }
+  try {
+    emailjs.send(_EJSSVC, _EJSTPL, p)
+      .then(function(){ _doneAdv(); _toast("Advisor request sent! We will contact you within 4 hours.", "success"); })
+      .catch(function(){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); });
+  } catch(e){ _doneAdv(); _toast("Request received! Our advisor will reach out soon.", "warn"); }
+}
+</script>
+</body>
+</html>
